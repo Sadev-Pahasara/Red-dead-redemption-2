@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080808" />
+
+    <title>Watch Scroll Experiment</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <main>
+
+        <!-- WATCH HERO / SCROLL SECTION -->
+        <section class="scroll-scene" id="watch-scene"
+            aria-label="Scroll-controlled watch showcase">
+
+            <div class="video-stage">
+
+                <!-- Background Video -->
+                <video
+                    id="watch-video"
+                    src="assets/watch2.mp4"
+                    muted
+                    playsinline
+                    preload="auto"
+                    disablepictureinpicture
+                    aria-label="Watch product showcase animation">
+                </video>
+
+                <!-- Dark Overlay -->
+                <div class="video-overlay"></div>
+
+                <!-- Hero Content -->
+                
+            <!-- SCROLL STORY CONTENT -->
+            <div class="story-content">
+
+                <!-- CONTENT 01 -->
+                <div class="hero-content story-panel panel-1" id="panel-1">
+
+                    <p class="eyebrow">
+                        INTRODUCING EXCELLENCE
+                    </p>
+
+                    <h1>
+                        Time, in motion.
+                    </h1>
+
+                    <p class="hero-description">
+                        Precision meets craftsmanship.
+                        Every second tells a story.
+                    </p>
+
+                </div>
+
+
+                <!-- CONTENT 02 -->
+                <div class="hero-content story-panel panel-2" id="panel-2">
+
+                    <p class="eyebrow">
+                        CRAFTED TO PERFECTION
+                    </p>
+
+                    <h2>
+                        Every detail matters.
+                    </h2>
+
+                    <p class="hero-description">
+                        Carefully engineered components.
+                        Designed with extraordinary attention to detail.
+                    </p>
+
+                </div>
+
+
+                <!-- CONTENT 03 -->
+                <div class="hero-content story-panel panel-3" id="panel-3">
+
+                    <p class="eyebrow">
+                        BEYOND ORDINARY
+                    </p>
+
+                    <h2>
+                        Precision is an art.
+                    </h2>
+
+                    <p class="hero-description">
+                        A perfect balance of innovation,
+                        timeless design and performance.
+                    </p>
+
+                </div>
+
+
+                <!-- CONTENT 04 -->
+                <div class="hero-content story-panel panel-4" id="panel-4">
+
+                    <p class="eyebrow">
+                    </p>
+
+                    <h2>
+                    </h2>
+
+                    <p class="hero-description">
+                    </p>
+
+                </div>
+
+            </div>
+
+
+                <!-- Bottom Information -->
+                <div class="video-caption">
+
+                    <span>PRECISION IN EVERY DETAIL</span>
+
+                    <span id="video-progress">00:00</span>
+
+                </div>
+
+                <!-- Scroll Indicator -->
+                <div class="scroll-indicator">
+
+                    <span>SCROLL TO EXPLORE</span>
+
+                    <span class="scroll-arrow">↓</span>
+
+                </div>
+
+                <!-- Loading Indicator -->
+                <div class="loading" id="loading">
+                    Loading video…
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- OUTRO SECTION -->
+        <footer class="outro">
+
+            <p class="eyebrow">
+                END OF EXPERIMENT
+            </p>
+
+            <h2>
+                Every second counts.
+            </h2>
+
+            <p>
+                Scroll back up to reverse the animation.
+            </p>
+
+        </footer>
+
+    </main>
+
+    <!-- GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+    <!-- ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
