@@ -25,23 +25,16 @@ html {
 body {
     width: 100%;
     min-height: 100%;
-
     color: #f4ead7;
     background: #100d09;
-
     font-family: 'Roboto Condensed', sans-serif;
-
     overflow-x: hidden;
+    cursor: url('assets/cursor.png'), auto;
 }
 
 body::-webkit-scrollbar {
     display: none;
 }
-
-
-/* ========================================
-   TYPOGRAPHY
-======================================== */
 
 .eyebrow {
     color: #c8a66b;
