@@ -3,171 +3,204 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080808" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100d09">
 
-    <title>Watch Scroll Experiment</title>
+    <title>Red Dead Redemption II | A Journey West</title>
 
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
     <main>
 
-        <!-- WATCH HERO / SCROLL SECTION -->
-        <section class="scroll-scene" id="watch-scene"
-            aria-label="Scroll-controlled watch showcase">
+        <!-- =================================
+             RDR2 SCROLL CINEMATIC
+        ================================== -->
+
+        <section
+            class="scroll-scene"
+            id="watch-scene"
+            aria-label="Red Dead Redemption II cinematic experience">
 
             <div class="video-stage">
 
-                <!-- Background Video -->
-                <video
-                    id="watch-video"
-                    src="assets/watch.mp4"
-                    muted
-                    playsinline
-                    preload="auto"
-                    disablepictureinpicture
-                    aria-label="Watch product showcase animation">
-                </video>
+                <!-- CANVAS BACKGROUND -->
+                <canvas id="watch-canvas"></canvas>
 
-                <!-- Dark Overlay -->
+                <!-- CINEMATIC OVERLAY -->
                 <div class="video-overlay"></div>
 
-                <!-- Hero Content -->
-                
-            <!-- SCROLL STORY CONTENT -->
-            <div class="story-content">
+                <!-- STORY CONTENT -->
+                <div class="story-content">
 
-                <!-- CONTENT 01 -->
-                <div class="hero-content story-panel panel-1" id="panel-1">
+                    <!-- PANEL 01 -->
+                    <div class="hero-content story-panel panel-1" id="panel-1">
 
-                    <p class="eyebrow">
-                        INTRODUCING EXCELLENCE
-                    </p>
+                        <p class="eyebrow">
+                            ROCKSTAR GAMES PRESENTS
+                        </p>
 
-                    <h1>
-                        Time, in motion.
-                    </h1>
+                        <h1>
+                            THE WEST<br>
+                            <span>WAS NEVER</span><br>
+                            <strong>THIS WILD.</strong>
+                        </h1>
 
-                    <p class="hero-description">
-                        Precision meets craftsmanship.
-                        Every second tells a story.
-                    </p>
+                        <p class="hero-description">
+                            Outlaws. Legends. A dying frontier.
+                            In a world that refuses to change,
+                            only the ruthless survive.
+                        </p>
+
+                    </div>
+
+                    <!-- PANEL 02 -->
+                    <div class="hero-content story-panel panel-2" id="panel-2">
+
+                        <p class="eyebrow">
+                            A WORLD WITHOUT MERCY
+                        </p>
+
+                        <h2>
+                            No law.<br>
+                            No salvation.
+                        </h2>
+
+                        <p class="hero-description">
+                            Beyond civilization lies a world
+                            where survival comes at a price
+                            and every choice leaves a mark.
+                        </p>
+
+                    </div>
+
+                    <!-- PANEL 03 -->
+                    <div class="hero-content story-panel panel-3" id="panel-3">
+
+                        <p class="eyebrow">
+                            EVERY MAN HAS A STORY
+                        </p>
+
+                        <h2>
+                            The price<br>
+                            of freedom.
+                        </h2>
+
+                        <p class="hero-description">
+                            Loyalty, betrayal and the pursuit
+                            of a life that may never come.
+                            The frontier remembers everything.
+                        </p>
+
+                    </div>
+
+                    <!-- PANEL 04 -->
+                    <div class="hero-content story-panel panel-4" id="panel-4">
+
+                        <p class="eyebrow">
+                            THE END OF AN ERA
+                        </p>
+
+                        <h2>
+                            Nothing<br>
+                            lasts forever.
+                        </h2>
+
+                        <p class="hero-description">
+                            As the old West fades away,
+                            legends are born and redemption
+                            becomes the final journey.
+                        </p>
+
+                    </div>
 
                 </div>
 
+                <!-- CHAPTER LABEL -->
+                <div class="chapter-label">
 
-                <!-- CONTENT 02 -->
-                <div class="hero-content story-panel panel-2" id="panel-2">
+                    <span>CHAPTER I</span>
 
-                    <p class="eyebrow">
-                        CRAFTED TO PERFECTION
-                    </p>
-
-                    <h2>
-                        Every detail matters.
-                    </h2>
-
-                    <p class="hero-description">
-                        Carefully engineered components.
-                        Designed with extraordinary attention to detail.
-                    </p>
+                    <span>THE BEGINNING OF THE END</span>
 
                 </div>
 
-
-                <!-- CONTENT 03 -->
-                <div class="hero-content story-panel panel-3" id="panel-3">
-
-                    <p class="eyebrow">
-                        BEYOND ORDINARY
-                    </p>
-
-                    <h2>
-                        Precision is an art.
-                    </h2>
-
-                    <p class="hero-description">
-                        A perfect balance of innovation,
-                        timeless design and performance.
-                    </p>
-
-                </div>
-
-
-                <!-- CONTENT 04 -->
-                <div class="hero-content story-panel panel-4" id="panel-4">
-
-                    <p class="eyebrow">
-                    </p>
-
-                    <h2>
-                    </h2>
-
-                    <p class="hero-description">
-                    </p>
-
-                </div>
-
-            </div>
-
-
-                <!-- Bottom Information -->
+                <!-- FRAME PROGRESS -->
                 <div class="video-caption">
 
-                    <span>PRECISION IN EVERY DETAIL</span>
+                    <span>RED DEAD REDEMPTION II</span>
 
-                    <span id="video-progress">00:00</span>
+                    <span id="video-progress">FRAME 0001</span>
 
                 </div>
 
-                <!-- Scroll Indicator -->
+                <!-- SCROLL INDICATOR -->
                 <div class="scroll-indicator">
 
-                    <span>SCROLL TO EXPLORE</span>
+                    <span>FOLLOW THE TRAIL</span>
 
                     <span class="scroll-arrow">↓</span>
 
                 </div>
 
-                <!-- Loading Indicator -->
+                <!-- LOADING -->
                 <div class="loading" id="loading">
-                    Loading video…
+                    Loading cinematic frames...
                 </div>
 
             </div>
 
         </section>
 
-        <!-- OUTRO SECTION -->
+
+        <!-- =================================
+             OUTRO
+        ================================== -->
+
         <footer class="outro">
 
-            <p class="eyebrow">
-                END OF EXPERIMENT
-            </p>
+            <div class="outro-content">
 
-            <h2>
-                Every second counts.
-            </h2>
+                <p class="eyebrow">
+                    THE END OF AN ERA
+                </p>
 
-            <p>
-                Scroll back up to reverse the animation.
-            </p>
+                <h2>
+                    BLOOD.<br>
+                    HONOR.<br>
+                    REDEMPTION.
+                </h2>
+
+                <p class="outro-description">
+                    Some stories are written in history.
+                    Others are written in blood.
+                </p>
+
+                <div class="outro-footer">
+
+                    <span>RED DEAD REDEMPTION II</span>
+
+                    <span>ROCKSTAR GAMES</span>
+
+                </div>
+
+            </div>
 
         </footer>
 
     </main>
 
+
     <!-- GSAP -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 
-    <!-- ScrollTrigger -->
+    <!-- SCROLL TRIGGER -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
-    <!-- Custom JavaScript -->
+    <!-- CUSTOM JAVASCRIPT -->
     <script src="js/script.js"></script>
 
 </body>

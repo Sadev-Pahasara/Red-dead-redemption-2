@@ -1,7 +1,15 @@
 
-/* ================================
-   GLOBAL STYLES
-================================ */
+/* ========================================
+   RED DEAD REDEMPTION II
+   CINEMATIC SCROLL EXPERIENCE
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Rye&family=Roboto+Condensed:wght@400;500;600;700;800&display=swap');
+
+
+/* ========================================
+   GLOBAL
+======================================== */
 
 * {
     margin: 0;
@@ -10,63 +18,64 @@
 }
 
 html {
-    background: #080808;
+    background: #100d09;
     scroll-behavior: auto;
 }
 
 body {
-    color: #f4f0e8;
-    background: #080808;
-    font-family: Arial, Helvetica, sans-serif;
+    width: 100%;
+    min-height: 100%;
+
+    color: #f4ead7;
+    background: #100d09;
+
+    font-family: 'Roboto Condensed', sans-serif;
+
     overflow-x: hidden;
 }
 
-body::-webkit-scrollbar{
+body::-webkit-scrollbar {
     display: none;
 }
 
 
-/* ================================
+/* ========================================
    TYPOGRAPHY
-================================ */
+======================================== */
 
 .eyebrow {
-    color: #b69a67;
+    color: #c8a66b;
+
     font-size: .7rem;
     font-weight: 700;
-    letter-spacing: .24em;
+
+    letter-spacing: .28em;
 }
 
-h1,
-h2 {
-    font-family: Georgia, 'Times New Roman', serif;
+h1, h2 {
+    font-family: 'Rye', Georgia, serif;
     font-weight: 400;
     letter-spacing: -.045em;
 }
 
-h1 {
-    font-size: clamp(3rem, 9vw, 7rem);
-}
 
-h2 {
-    font-size: clamp(2.5rem, 7vw, 5rem);
-}
-
-
-/* ================================
-   SCROLL VIDEO SECTION
-================================ */
+/* ========================================
+   SCROLL SCENE
+======================================== */
 
 .scroll-scene {
     position: relative;
-    height: 300vh;
-    background: #050505;
+
+    width: 100%;
+    height: 400vh;
+
+    background: #100d09;
 }
 
 
-/* ================================
-   VIDEO STAGE
-================================ */
+/* ========================================
+   VIDEO STAGE / CANVAS STAGE
+======================================== */
 
 .video-stage {
     position: sticky;
@@ -76,33 +85,32 @@ h2 {
     height: 100vh;
     height: 100svh;
 
-    display: grid;
-    place-items: center;
-
     overflow: hidden;
 
-    background: #050505;
+    background: #100d09;
 }
 
 
-/* VIDEO */
+/* ========================================
+   CANVAS
+======================================== */
 
-#watch-video {
+#watch-canvas {
     position: absolute;
+    inset: 0;
+
+    display: block;
 
     width: 100%;
     height: 100%;
-
-    object-fit: cover;
-    object-position: center;
 
     z-index: 1;
 }
 
 
-/* ================================
-   VIDEO OVERLAY
-================================ */
+/* ========================================
+   CINEMATIC OVERLAY
+======================================== */
 
 .video-overlay {
     position: absolute;
@@ -110,20 +118,29 @@ h2 {
 
     z-index: 2;
 
-    background: linear-gradient(
-        90deg,
-        rgba(0, 0, 0, 0.65) 0%,
-        rgba(0, 0, 0, 0.2) 55%,
-        rgba(0, 0, 0, 0.05) 100%
-    );
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(15, 10, 5, .78) 0%,
+            rgba(15, 10, 5, .43) 43%,
+            rgba(15, 10, 5, .05) 100%
+        ),
+
+        linear-gradient(
+            0deg,
+            rgba(15, 10, 5, .55) 0%,
+            transparent 48%,
+            rgba(15, 10, 5, .15) 100%
+        );
 
     pointer-events: none;
 }
 
 
-/* ================================
-   SCROLL STORY PANELS
-================================ */
+/* ========================================
+   STORY CONTENT
+======================================== */
 
 .story-content {
     position: absolute;
@@ -148,48 +165,113 @@ h2 {
     visibility: hidden;
 }
 
-/* First panel visible initially */
-
 .panel-1 {
     opacity: 1;
     visibility: visible;
 }
 
-/* Panel spacing */
+
+/* ========================================
+   PANEL EYEBROW
+======================================== */
 
 .story-panel .eyebrow {
     margin-bottom: 1.5rem;
+
+    color: #c8a66b;
 }
 
-/* Panel headings */
+
+/* ========================================
+   PANEL HEADINGS
+======================================== */
 
 .story-panel h1,
 .story-panel h2 {
-    color: #f4f0e8;
+    color: #f3e7d0;
+
     line-height: 1.05;
+
+    text-shadow:
+        2px 3px 15px rgba(0, 0, 0, .5);
 }
 
 .story-panel h1 {
-    font-size: clamp(3rem, 9vw, 7rem);
+    font-size: clamp(3rem, 8vw, 7.5rem);
+}
+
+.story-panel h1 span {
+    color: #d1b58a;
+}
+
+.story-panel h1 strong {
+    color: #a77d46;
+    font-weight: 400;
 }
 
 .story-panel h2 {
-    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-size: clamp(2.8rem, 7vw, 6rem);
 }
+
+
+/* ========================================
+   PANEL DESCRIPTION
+======================================== */
 
 .hero-description {
+    max-width: 430px;
+
     margin-top: 1.5rem;
 
-    color: #c2bdb4;
+    color: rgba(240, 230, 210, .85);
 
     font-size: clamp(.9rem, 1.3vw, 1.1rem);
-    line-height: 1.8;
+
+    line-height: 1.85;
+
+    letter-spacing: .025em;
 }
 
 
-/* ================================
-   VIDEO CAPTION
-================================ */
+/* ========================================
+   CHAPTER LABEL
+======================================== */
+
+.chapter-label {
+    position: absolute;
+
+    z-index: 4;
+
+    right: 8%;
+    bottom: 7%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-end;
+    gap: .5rem;
+
+    color: rgba(240, 230, 210, .8);
+
+    pointer-events: none;
+}
+
+.chapter-label span:first-child {
+    color: #c8a66b;
+
+    font-size: .65rem;
+    letter-spacing: .3em;
+}
+
+.chapter-label span:last-child {
+    font-size: .6rem;
+    letter-spacing: .2em;
+}
+
+
+/* ========================================
+   VIDEO CAPTION / FRAME PROGRESS
+======================================== */
 
 .video-caption {
     position: absolute;
@@ -212,9 +294,9 @@ h2 {
 }
 
 
-/* ================================
+/* ========================================
    SCROLL INDICATOR
-================================ */
+======================================== */
 
 .scroll-indicator {
     position: absolute;
@@ -226,13 +308,17 @@ h2 {
 
     display: flex;
     flex-direction: column;
+
     gap: .7rem;
 
-    color: #b69a67;
+    color: #c8a66b;
 
     font-size: .65rem;
     font-weight: 700;
-    letter-spacing: .18em;
+
+    letter-spacing: .2em;
+
+    pointer-events: none;
 }
 
 .scroll-arrow {
@@ -254,25 +340,32 @@ h2 {
 }
 
 
-/* ================================
+/* ========================================
    LOADING INDICATOR
-================================ */
+======================================== */
 
 .loading {
     position: absolute;
 
     z-index: 5;
 
-    padding: .7rem 1rem;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    padding: .8rem 1.2rem;
 
     color: #d8c49d;
 
-    background: rgba(0, 0, 0, .75);
+    background: rgba(0, 0, 0, .85);
 
     border: 1px solid rgba(182, 154, 103, .35);
 
     font-size: .8rem;
     letter-spacing: .08em;
+
+    white-space: nowrap;
 }
 
 .loading.hidden {
@@ -280,53 +373,120 @@ h2 {
 }
 
 
-/* ================================
-   OUTRO SECTION
-================================ */
+/* ========================================
+   OUTRO
+======================================== */
 
 .outro {
+    position: relative;
+
+    width: 100%;
     min-height: 100vh;
 
     display: flex;
-    flex-direction: column;
-
     align-items: center;
     justify-content: center;
 
+    padding: 5rem 2rem;
+
     text-align: center;
 
-    padding: 3rem 1.5rem;
+    background:
 
-    background: #080808;
+        radial-gradient(
+            ellipse at center,
+            #302216 0%,
+            #17110b 55%,
+            #0c0906 100%
+        );
+}
+
+.outro-content {
+    width: 100%;
+    max-width: 850px;
 }
 
 .outro h2 {
-    margin: .6rem 0;
+    margin-top: 2rem;
+
+    color: #eee0c7;
+
+    font-size: clamp(3.5rem, 9vw, 8rem);
+
+    line-height: 1.08;
 }
 
-.outro p:last-child {
-    color: #aaa49a;
+.outro-description {
+    max-width: 450px;
+
+    margin: 2rem auto 0;
+
+    color: #b8a68c;
+
+    font-size: 1rem;
+
+    line-height: 1.8;
 }
 
 
-/* ================================
-   RESPONSIVE DESIGN
-================================ */
+/* ========================================
+   OUTRO FOOTER
+======================================== */
+
+.outro-footer {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 35px;
+
+    margin-top: 85px;
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(200, 166, 107, .25);
+}
+
+.outro-footer span {
+    color: #9c825b;
+
+    font-size: .65rem;
+
+    letter-spacing: .2em;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
 
 @media (max-width: 768px) {
+
+    .scroll-scene {
+        height: 300vh;
+    }
 
     .story-panel {
         left: 2rem;
         right: 2rem;
+
         width: auto;
     }
 
     .story-panel h1 {
-        font-size: clamp(3rem, 12vw, 5rem);
+        font-size: clamp(3rem, 12vw, 5.5rem);
+    }
+
+    .story-panel h2 {
+        font-size: clamp(2.8rem, 10vw, 5rem);
     }
 
     .hero-description {
         max-width: 350px;
+        font-size: .9rem;
+    }
+
+    .story-panel .eyebrow {
+        font-size: .6rem;
     }
 
     .scroll-indicator {
@@ -334,15 +494,26 @@ h2 {
         bottom: 6rem;
     }
 
+    .chapter-label {
+        right: 2rem;
+        bottom: 3rem;
+    }
+
     .video-caption {
         font-size: .55rem;
     }
 
-    .scroll-scene {
-        height: 250vh;
+    .outro h2 {
+        font-size: clamp(3rem, 12vw, 5.5rem);
+    }
+
+    .outro-footer {
+        flex-direction: column;
+        gap: 12px;
     }
 
 }
+
 
 @media (max-width: 480px) {
 
@@ -353,6 +524,14 @@ h2 {
 
     .story-panel .eyebrow {
         font-size: .55rem;
+    }
+
+    .hero-description {
+        font-size: .82rem;
+    }
+
+    .chapter-label {
+        right: 1.5rem;
     }
 
 }

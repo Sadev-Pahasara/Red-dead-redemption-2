@@ -1,121 +1,534 @@
 
 (() => {
-  const video = document.querySelector('#watch-video');
-  const loading = document.querySelector('#loading');
-  const progressLabel = document.querySelector('#video-progress');
-  const scene = document.querySelector('#watch-scene');
 
-  const panels = [
-    document.querySelector('#panel-1'),
-    document.querySelector('#panel-2'),
-    document.querySelector('#panel-3'),
-    document.querySelector('#panel-4')
-  ];
+    /* ========================================
+       CONFIGURATION
+    ======================================== */
 
-  if (!video || !scene || !window.gsap || !window.ScrollTrigger) {
-    if (loading) {
-      loading.textContent = 'Could not initialize the scroll animation.';
+    const CONFIG = {
+        frameCount: 123,
+        framePath: 'assets/frames/frame-',
+        frameExtension: '.webp',
+        frameDigits: 4,
+
+        // Canvas quality / performance
+        maxPixelRatio: 1.5,
+
+        // Scroll smoothing
+        scrub: 0.5
+    };
+
+
+    /* ========================================
+       ELEMENTS
+    ======================================== */
+
+    const canvas = document.querySelector('#watch-canvas');
+    const scene = document.querySelector('#watch-scene');
+
+    const loading = document.querySelector('#loading');
+
+    const progressLabel = document.querySelector('#video-progress');
+
+    const panels = [
+        document.querySelector('#panel-1'),
+        document.querySelector('#panel-2'),
+        document.querySelector('#panel-3'),
+        document.querySelector('#panel-4')
+    ];
+
+
+    /* ========================================
+       VALIDATION
+    ======================================== */
+
+    if (
+        !canvas ||
+        !scene ||
+        !window.gsap ||
+        !window.ScrollTrigger
+    ) {
+        console.error('Required elements or GSAP are missing.');
+
+        if (loading) {
+            loading.textContent =
+                'Could not initialize the animation.';
+        }
+
+        return;
     }
-    return;
-  }
 
-  gsap.registerPlugin(ScrollTrigger);
 
-  const formatTime = (seconds) => {
-    const safeSeconds = Math.max(0, seconds || 0);
-    const minutes = Math.floor(safeSeconds / 60).toString().padStart(2, '0');
-    const remaining = Math.floor(safeSeconds % 60).toString().padStart(2, '0');
+    /* ========================================
+       INITIALIZATION
+    ======================================== */
 
-    return `${minutes}:${remaining}`;
-  };
+    gsap.registerPlugin(ScrollTrigger);
 
-  let animationTimeline;
-
-  function setupScrollAnimation() {
-    if (!Number.isFinite(video.duration) || video.duration <= 0) return;
-
-    video.pause();
-    video.currentTime = 0;
-
-    loading?.classList.add('hidden');
-
-    animationTimeline?.scrollTrigger?.kill();
-    animationTimeline?.kill();
-
-    // Set the initial panel states.
-    panels.forEach((panel, index) => {
-      if (!panel) return;
-
-      gsap.set(panel, {
-        autoAlpha: index === 0 ? 1 : 0,
-        y: index === 0 ? 0 : 30
-      });
+    const ctx = canvas.getContext('2d', {
+        alpha: false
     });
 
-    // Create one timeline for the video and text panels.
-    animationTimeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: scene,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.5,
-        invalidateOnRefresh: true
-      }
-    });
+    const images = [];
 
-    // Control video playback using scroll progress.
-    animationTimeline.to(video, {
-      currentTime: video.duration,
-      duration: 1,
-      ease: 'none',
-      onUpdate: () => {
+    const state = {
+        frame: 0
+    };
+
+    let animationTimeline = null;
+
+    let animationReady = false;
+
+    let renderPending = false;
+
+
+    /* ========================================
+       FRAME PATH
+    ======================================== */
+
+    function getFramePath(index) {
+
+        const frameNumber = String(index).padStart(
+            CONFIG.frameDigits,
+            '0'
+        );
+
+        return (
+            CONFIG.framePath +
+            frameNumber +
+            CONFIG.frameExtension
+        );
+
+    }
+
+
+    /* ========================================
+       LOADING MESSAGE
+    ======================================== */
+
+    function updateLoading(loaded, total) {
+
+        if (!loading) return;
+
+        const percentage = Math.round(
+            (loaded / total) * 100
+        );
+
+        loading.textContent =
+            `Loading cinematic frames... ${percentage}%`;
+
+    }
+
+
+    /* ========================================
+       CANVAS RESIZE
+    ======================================== */
+
+    function resizeCanvas() {
+
+        const pixelRatio = Math.min(
+            window.devicePixelRatio || 1,
+            CONFIG.maxPixelRatio
+        );
+
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+
+        canvas.width = Math.round(width * pixelRatio);
+        canvas.height = Math.round(height * pixelRatio);
+
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+
+        ctx.setTransform(
+            pixelRatio,
+            0,
+            0,
+            pixelRatio,
+            0,
+            0
+        );
+
+        if (animationReady) {
+            requestRender();
+        }
+
+    }
+
+
+    /* ========================================
+       RENDER REQUEST
+    ======================================== */
+
+    function requestRender() {
+
+        if (renderPending) return;
+
+        renderPending = true;
+
+        requestAnimationFrame(() => {
+
+            renderPending = false;
+
+            renderFrame();
+
+        });
+
+    }
+
+
+    /* ========================================
+       RENDER FRAME
+    ======================================== */
+
+    function renderFrame() {
+
+        const frameIndex = Math.max(
+            0,
+            Math.min(
+                CONFIG.frameCount - 1,
+                Math.round(state.frame)
+            )
+        );
+
+        const image = images[frameIndex];
+
+        if (
+            !image ||
+            !image.complete ||
+            !image.naturalWidth
+        ) {
+            return;
+        }
+
+        const canvasWidth = window.innerWidth;
+        const canvasHeight = window.innerHeight;
+
+        const imageWidth = image.naturalWidth;
+        const imageHeight = image.naturalHeight;
+
+
+        // COVER SCALE
+
+        const scale = Math.max(
+            canvasWidth / imageWidth,
+            canvasHeight / imageHeight
+        );
+
+        const drawWidth = imageWidth * scale;
+        const drawHeight = imageHeight * scale;
+
+
+        // CENTER IMAGE
+
+        const x = (canvasWidth - drawWidth) / 2;
+        const y = (canvasHeight - drawHeight) / 2;
+
+
+        // CLEAR CANVAS
+
+        ctx.clearRect(
+            0,
+            0,
+            canvasWidth,
+            canvasHeight
+        );
+
+
+        // DRAW IMAGE
+
+        ctx.drawImage(
+            image,
+            x,
+            y,
+            drawWidth,
+            drawHeight
+        );
+
+
+        // UPDATE FRAME PROGRESS
+
         if (progressLabel) {
-          progressLabel.textContent = formatTime(video.currentTime);
+
+            const currentFrame = String(
+                frameIndex + 1
+            ).padStart(4, '0');
+
+            progressLabel.textContent =
+                `FRAME ${currentFrame}`;
+
         }
-      }
-    }, 0);
 
-    // Animate the story panels.
-    panels.forEach((panel, index) => {
-      if (!panel) return;
-
-      const position = index * 0.25;
-
-      if (index > 0) {
-        const previousPanel = panels[index - 1];
-
-        if (previousPanel) {
-          animationTimeline.to(previousPanel, {
-            autoAlpha: 0,
-            y: -30,
-            duration: 0.08,
-            ease: 'none'
-          }, position);
-        }
-      }
-
-      animationTimeline.to(panel, {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.08,
-        ease: 'none'
-      }, position + (index === 0 ? 0 : 0.02));
-    });
-
-    ScrollTrigger.refresh();
-  }
-
-  video.addEventListener('loadedmetadata', setupScrollAnimation, {
-    once: true
-  });
-
-  video.addEventListener('error', () => {
-    if (loading) {
-      loading.textContent = 'Video could not be loaded. Check that assets/watch.mp4 exists.';
     }
-  });
 
-  if (video.readyState >= 1) {
-    setupScrollAnimation();
-  }
+
+    /* ========================================
+       PRELOAD ALL FRAMES
+    ======================================== */
+
+    function preloadFrames() {
+
+        let loadedCount = 0;
+
+        return Promise.all(
+
+            Array.from(
+                { length: CONFIG.frameCount },
+                (_, index) => {
+
+                    return new Promise((resolve, reject) => {
+
+                        const image = new Image();
+
+                        images[index] = image;
+
+                        image.onload = () => {
+
+                            loadedCount++;
+
+                            updateLoading(
+                                loadedCount,
+                                CONFIG.frameCount
+                            );
+
+                            resolve();
+
+                        };
+
+                        image.onerror = () => {
+
+                            reject(
+                                new Error(
+                                    `Could not load ${getFramePath(index + 1)}`
+                                )
+                            );
+
+                        };
+
+                        image.src = getFramePath(index + 1);
+
+                    });
+
+                }
+
+            )
+
+        );
+
+    }
+
+
+    /* ========================================
+       STORY PANEL INITIALIZATION
+    ======================================== */
+
+    function setupPanels() {
+
+        panels.forEach((panel, index) => {
+
+            if (!panel) return;
+
+            gsap.set(panel, {
+
+                autoAlpha: index === 0 ? 1 : 0,
+
+                y: index === 0 ? 0 : 30
+
+            });
+
+        });
+
+    }
+
+
+    /* ========================================
+       SCROLL ANIMATION
+    ======================================== */
+
+    function setupScrollAnimation() {
+
+        setupPanels();
+
+
+        // CREATE TIMELINE
+
+        animationTimeline = gsap.timeline({
+
+            scrollTrigger: {
+
+                trigger: scene,
+
+                start: 'top top',
+
+                end: 'bottom bottom',
+
+                scrub: CONFIG.scrub,
+
+                invalidateOnRefresh: true
+
+            }
+
+        });
+
+
+        // FRAME ANIMATION
+
+        animationTimeline.to(state, {
+
+            frame: CONFIG.frameCount - 1,
+
+            duration: 1,
+
+            ease: 'none',
+
+            onUpdate: requestRender
+
+        }, 0);
+
+
+        // STORY PANEL TIMING
+
+        const panelPositions = [
+            0,
+            0.25,
+            0.50,
+            0.75
+        ];
+
+
+        panels.forEach((panel, index) => {
+
+            if (!panel || index === 0) return;
+
+            const previousPanel = panels[index - 1];
+
+            const position = panelPositions[index];
+
+
+            // HIDE PREVIOUS PANEL
+
+            if (previousPanel) {
+
+                animationTimeline.to(previousPanel, {
+
+                    autoAlpha: 0,
+
+                    y: -30,
+
+                    duration: 0.07,
+
+                    ease: 'none'
+
+                }, position - 0.02);
+
+            }
+
+
+            // SHOW CURRENT PANEL
+
+            animationTimeline.to(panel, {
+
+                autoAlpha: 1,
+
+                y: 0,
+
+                duration: 0.07,
+
+                ease: 'none'
+
+            }, position);
+
+        });
+
+
+        // REFRESH SCROLL TRIGGER
+
+        ScrollTrigger.refresh();
+
+    }
+
+
+    /* ========================================
+       INITIALIZE EXPERIENCE
+    ======================================== */
+
+    async function init() {
+
+        console.log(
+            'Initializing RDR2 cinematic experience...'
+        );
+
+        resizeCanvas();
+
+        try {
+
+            // LOAD ALL IMAGES
+
+            await preloadFrames();
+
+
+            // ENABLE ANIMATION
+
+            animationReady = true;
+
+
+            // DRAW FIRST FRAME
+
+            state.frame = 0;
+
+            renderFrame();
+
+
+            // REMOVE LOADING INDICATOR
+
+            loading?.classList.add('hidden');
+
+
+            // SETUP GSAP
+
+            setupScrollAnimation();
+
+
+            console.log(
+                `Successfully loaded ${CONFIG.frameCount} frames.`
+            );
+
+            console.log(
+                'RDR2 scroll animation is ready.'
+            );
+
+        } catch (error) {
+
+            console.error(error);
+
+            if (loading) {
+
+                loading.classList.remove('hidden');
+
+                loading.textContent =
+                    'Frame loading failed. Check your assets/frames folder.';
+
+            }
+
+        }
+
+    }
+
+
+    /* ========================================
+       EVENT LISTENERS
+    ======================================== */
+
+    window.addEventListener(
+        'resize',
+        resizeCanvas
+    );
+
+
+    /* ========================================
+       START
+    ======================================== */
+
+    init();
+
 })();
