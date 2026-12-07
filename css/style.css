@@ -25,6 +25,80 @@ body::-webkit-scrollbar {
     display: none;
 }
 
+.navbar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    background: rgba(16, 13, 9, 0.529);
+    backdrop-filter: blur(5px);
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(12px, 2vw, 28px);
+    width: min(1200px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 10px 0;
+}
+
+.container img {
+    display: block;
+    height: 50px;
+    width: auto;
+}
+
+.container ul {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px clamp(10px, 1.8vw, 26px);
+    list-style: none;
+}
+
+.container ul li a {
+    text-decoration: none;
+    color: #f4ead7;
+    font-weight: bold;
+}
+
+.container .nav-links li a:hover {
+    color: #c8a66b;
+}
+
+.container .book-now {
+    flex: 0 0 auto;
+}
+
+.container .book-now a {
+    padding: 10px 20px;
+    font-size: 1rem;
+    color: #fff;
+    background-color: #383838c7;
+    border: 2px solid #fff;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.container .book-now a:active {
+    transform: scale(0.95);
+}
+
+.container .book-now a:focus {
+    outline: none;
+}
+
+.book-now a:hover {
+    background-color: #383838;
+    color: #fff;
+}
+
 .eyebrow {
     color: #c8a66b;
 
@@ -230,27 +304,21 @@ h1, h2 {
 
     z-index: 4;
 
-    bottom: 6rem;
+    bottom: 5rem;
     left: clamp(2rem, 8vw, 9rem);
 
     display: flex;
     flex-direction: column;
-
-    gap: .7rem;
-
+    gap: .2rem;
     color: #c8a66b;
-
     font-size: .65rem;
     font-weight: 700;
-
     letter-spacing: .2em;
-
     pointer-events: none;
 }
 
 .scroll-arrow {
     font-size: 1.5rem;
-
     animation: scrollBounce 1.5s infinite;
 }
 
@@ -367,6 +435,29 @@ h1, h2 {
 }
 
 @media (max-width: 768px) {
+
+    .container {
+        width: calc(100% - 32px);
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
+
+    .container .nav-links {
+        order: 3;
+        flex: 0 0 100%;
+        justify-content: center;
+        gap: 8px 14px;
+        padding-bottom: 4px;
+    }
+
+    .container .nav-links li a {
+        font-size: .85rem;
+    }
+
+    .container .book-now a {
+        padding: 8px 12px;
+        font-size: .9rem;
+    }
 
     .scroll-scene {
         height: 300vh;
