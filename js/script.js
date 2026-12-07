@@ -6,7 +6,7 @@
     ======================================== */
 
     const CONFIG = {
-        frameCount: 123,
+        frameCount: 111,
         framePath: 'assets/frames/frame-',
         frameExtension: '.webp',
         frameDigits: 4,
