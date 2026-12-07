@@ -1,15 +1,4 @@
-
-/* ========================================
-   RED DEAD REDEMPTION II
-   CINEMATIC SCROLL EXPERIENCE
-======================================== */
-
 @import url('https://fonts.googleapis.com/css2?family=Rye&family=Roboto+Condensed:wght@400;500;600;700;800&display=swap');
-
-
-/* ========================================
-   GLOBAL
-======================================== */
 
 * {
     margin: 0;
@@ -51,11 +40,6 @@ h1, h2 {
     letter-spacing: -.045em;
 }
 
-
-/* ========================================
-   SCROLL SCENE
-======================================== */
-
 .scroll-scene {
     position: relative;
 
@@ -64,11 +48,6 @@ h1, h2 {
 
     background: #100d09;
 }
-
-
-/* ========================================
-   VIDEO STAGE / CANVAS STAGE
-======================================== */
 
 .video-stage {
     position: sticky;
@@ -83,11 +62,6 @@ h1, h2 {
     background: #100d09;
 }
 
-
-/* ========================================
-   CANVAS
-======================================== */
-
 #watch-canvas {
     position: absolute;
     inset: 0;
@@ -99,11 +73,6 @@ h1, h2 {
 
     z-index: 1;
 }
-
-
-/* ========================================
-   CINEMATIC OVERLAY
-======================================== */
 
 .video-overlay {
     position: absolute;
@@ -129,11 +98,6 @@ h1, h2 {
 
     pointer-events: none;
 }
-
-
-/* ========================================
-   STORY CONTENT
-======================================== */
 
 .story-content {
     position: absolute;
@@ -163,21 +127,11 @@ h1, h2 {
     visibility: visible;
 }
 
-
-/* ========================================
-   PANEL EYEBROW
-======================================== */
-
 .story-panel .eyebrow {
     margin-bottom: 1.5rem;
 
     color: #c8a66b;
 }
-
-
-/* ========================================
-   PANEL HEADINGS
-======================================== */
 
 .story-panel h1,
 .story-panel h2 {
@@ -206,11 +160,6 @@ h1, h2 {
     font-size: clamp(2.8rem, 7vw, 6rem);
 }
 
-
-/* ========================================
-   PANEL DESCRIPTION
-======================================== */
-
 .hero-description {
     max-width: 430px;
 
@@ -224,11 +173,6 @@ h1, h2 {
 
     letter-spacing: .025em;
 }
-
-
-/* ========================================
-   CHAPTER LABEL
-======================================== */
 
 .chapter-label {
     position: absolute;
@@ -261,11 +205,6 @@ h1, h2 {
     letter-spacing: .2em;
 }
 
-
-/* ========================================
-   VIDEO CAPTION / FRAME PROGRESS
-======================================== */
-
 .video-caption {
     position: absolute;
 
@@ -285,11 +224,6 @@ h1, h2 {
 
     pointer-events: none;
 }
-
-
-/* ========================================
-   SCROLL INDICATOR
-======================================== */
 
 .scroll-indicator {
     position: absolute;
@@ -332,11 +266,6 @@ h1, h2 {
 
 }
 
-
-/* ========================================
-   LOADING INDICATOR
-======================================== */
-
 .loading {
     position: absolute;
 
@@ -364,11 +293,6 @@ h1, h2 {
 .loading.hidden {
     display: none;
 }
-
-
-/* ========================================
-   OUTRO
-======================================== */
 
 .outro {
     position: relative;
@@ -421,11 +345,6 @@ h1, h2 {
     line-height: 1.8;
 }
 
-
-/* ========================================
-   OUTRO FOOTER
-======================================== */
-
 .outro-footer {
     display: flex;
 
@@ -446,11 +365,6 @@ h1, h2 {
 
     letter-spacing: .2em;
 }
-
-
-/* ========================================
-   RESPONSIVE
-======================================== */
 
 @media (max-width: 768px) {
 
@@ -506,7 +420,6 @@ h1, h2 {
     }
 
 }
-
 
 @media (max-width: 480px) {
 
