@@ -65,6 +65,31 @@
 
     gsap.registerPlugin(ScrollTrigger);
 
+    function setupSmoothScrolling() {
+
+        if (typeof window.Lenis !== 'function') {
+            console.error('Lenis could not be loaded. Using native scrolling.');
+            return;
+        }
+
+        const lenis = new window.Lenis({
+            lerp: 0.1,
+            smoothWheel: true,
+            syncTouch: false
+        });
+
+        lenis.on('scroll', ScrollTrigger.update);
+
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+
+        gsap.ticker.lagSmoothing(0);
+
+    }
+
+    setupSmoothScrolling();
+
     const ctx = canvas.getContext('2d', {
         alpha: false
     });
