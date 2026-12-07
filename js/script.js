@@ -332,6 +332,8 @@
 
                 autoAlpha: index === 0 ? 1 : 0,
 
+                yPercent: -50,
+
                 y: index === 0 ? 0 : 30
 
             });

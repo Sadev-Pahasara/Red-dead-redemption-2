@@ -159,10 +159,10 @@ h1, h2 {
 
     width: min(750px, 80%);
 
-    transform: translateY(-50%);
-
     opacity: 0;
     visibility: hidden;
+
+    transform: none;
 }
 
 .panel-1 {
