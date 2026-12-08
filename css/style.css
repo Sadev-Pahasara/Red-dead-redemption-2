@@ -8,7 +8,7 @@
 
 html {
     background: #100d09;
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -859,6 +859,388 @@ h1, h2 {
 
     .story-description p {
         font-size: .9rem;
+    }
+
+}
+
+
+/* ========================================
+   CHARACTERS SECTION
+======================================== */
+
+.characters-section {
+    position: relative;
+
+    width: 100%;
+
+    padding: 130px 8%;
+
+    background: #100d09;
+
+    color: #f2e7d5;
+
+    overflow: hidden;
+}
+
+.characters-container {
+    width: 100%;
+    max-width: 1600px;
+
+    margin: auto;
+}
+
+
+/* ========================================
+   SECTION HEADER
+======================================== */
+
+.characters-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 40px;
+
+    margin-bottom: 70px;
+}
+
+.characters-eyebrow {
+    display: block;
+
+    margin-bottom: 25px;
+
+    color: #b69a67;
+
+    font-size: .7rem;
+
+    font-weight: 700;
+
+    letter-spacing: .28em;
+}
+
+.characters-heading h2 {
+    font-family: 'Rye', Georgia, serif;
+
+    font-size: clamp(3.5rem, 8vw, 7rem);
+
+    font-weight: 400;
+
+    line-height: .95;
+
+    letter-spacing: -.04em;
+}
+
+.characters-heading h2 span {
+    color: #b69a67;
+}
+
+.characters-intro {
+    max-width: 340px;
+
+    padding-bottom: 8px;
+
+    color: rgba(232, 221, 204, .65);
+
+    font-size: .95rem;
+
+    line-height: 1.9;
+}
+
+
+/* ========================================
+   CHARACTER GRID
+======================================== */
+
+.characters-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+
+/* ========================================
+   CHARACTER CARD
+======================================== */
+
+.character-card {
+    position: relative;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: #1c1711;
+
+    border: 1px solid rgba(182, 154, 103, .12);
+}
+
+.character-image {
+    position: relative;
+
+    width: 100%;
+
+    height: 560px;
+
+    overflow: hidden;
+
+    background: #211b13;
+}
+
+.character-image img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center top;
+
+    filter: grayscale(20%) brightness(.8);
+
+    transition:
+        transform .8s cubic-bezier(.2,.7,.2,1),
+        filter .6s ease;
+}
+
+
+/* ========================================
+   IMAGE OVERLAY
+======================================== */
+
+.character-image::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        rgba(10, 8, 6, .98) 0%,
+        rgba(10, 8, 6, .65) 25%,
+        transparent 65%
+    );
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   CHARACTER NUMBER
+======================================== */
+
+.character-number {
+    position: absolute;
+
+    top: 22px;
+    left: 22px;
+
+    z-index: 2;
+
+    color: rgba(242, 231, 213, .75);
+
+    font-family: 'Rye', Georgia, serif;
+
+    font-size: 1.1rem;
+
+    letter-spacing: .1em;
+}
+
+
+/* ========================================
+   CHARACTER INFORMATION
+======================================== */
+
+.character-info {
+    position: absolute;
+
+    z-index: 2;
+
+    right: 25px;
+    bottom: 30px;
+    left: 25px;
+
+    transform: translateY(12px);
+
+    transition: transform .5s ease;
+}
+
+.character-role {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #c3a36c;
+
+    font-size: .6rem;
+
+    font-weight: 700;
+
+    letter-spacing: .23em;
+}
+
+.character-info h3 {
+    color: #f2e7d5;
+
+    font-family: 'Rye', Georgia, serif;
+
+    font-size: clamp(1.25rem, 2vw, 1.8rem);
+
+    font-weight: 400;
+
+    line-height: 1.2;
+}
+
+.character-info p {
+    max-width: 370px;
+
+    margin-top: 14px;
+
+    color: rgba(242, 231, 213, .7);
+
+    font-size: .82rem;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   HOVER EFFECTS
+======================================== */
+
+.character-card:hover .character-image img {
+    transform: scale(1.07);
+
+    filter: grayscale(0%) brightness(.95);
+}
+
+.character-card:hover .character-info {
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   FEATURED CHARACTER
+======================================== */
+
+.character-featured {
+    grid-column: span 2;
+}
+
+.character-featured .character-image {
+    height: 560px;
+}
+
+.character-featured .character-info h3 {
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+
+/* ========================================
+   SECTION FOOTER
+======================================== */
+
+.characters-footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-top: 70px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(182, 154, 103, .25);
+
+    color: rgba(182, 154, 103, .65);
+
+    font-size: .6rem;
+
+    letter-spacing: .18em;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .characters-section {
+        padding: 100px 5%;
+    }
+
+    .characters-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .character-image {
+        height: 480px;
+    }
+
+    .character-featured {
+        grid-column: span 2;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .characters-section {
+        padding: 85px 6%;
+    }
+
+    .characters-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 25px;
+
+        margin-bottom: 45px;
+    }
+
+    .characters-grid {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .character-featured {
+        grid-column: span 1;
+    }
+
+    .character-image,
+    .character-featured .character-image {
+        height: 480px;
+    }
+
+    .character-info {
+        transform: none;
+    }
+
+    .character-info h3 {
+        font-size: 1.6rem;
+    }
+
+    .characters-footer {
+        flex-direction: column;
+
+        margin-top: 45px;
+
+        gap: 14px;
     }
 
 }
