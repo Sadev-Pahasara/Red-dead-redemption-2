@@ -171,14 +171,13 @@
             CONFIG.maxPixelRatio
         );
 
-        const width = window.innerWidth;
-        const height = window.innerHeight;
+        const { width, height } = canvas.parentElement.getBoundingClientRect();
 
         canvas.width = Math.round(width * pixelRatio);
         canvas.height = Math.round(height * pixelRatio);
 
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
 
         ctx.setTransform(
             pixelRatio,
@@ -241,8 +240,8 @@
             return;
         }
 
-        const canvasWidth = window.innerWidth;
-        const canvasHeight = window.innerHeight;
+        const { width: canvasWidth, height: canvasHeight } =
+            canvas.getBoundingClientRect();
 
         const imageWidth = image.naturalWidth;
         const imageHeight = image.naturalHeight;

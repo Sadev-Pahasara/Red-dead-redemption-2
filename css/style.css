@@ -9,6 +9,9 @@
 html {
     background: #100d09;
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    overflow-x: clip;
+    scrollbar-width: none;
 }
 
 body {
@@ -17,10 +20,16 @@ body {
     color: #f4ead7;
     background: #100d09;
     font-family: 'Roboto Condensed', sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
     cursor: url('../assets/cursor.png'), auto;
 }
 
+html,
+body {
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
 body::-webkit-scrollbar {
     display: none;
 }
