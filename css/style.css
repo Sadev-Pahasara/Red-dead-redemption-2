@@ -1244,3 +1244,435 @@ h1, h2 {
     }
 
 }
+
+
+/* ========================================
+   OPEN WORLD SECTION
+======================================== */
+
+.world-section {
+    position: relative;
+
+    width: 100%;
+
+    padding: 140px 8%;
+
+    overflow: hidden;
+
+    background: #100d09;
+
+    color: #f2e7d5;
+}
+
+.world-container {
+    width: 100%;
+    max-width: 1600px;
+
+    margin: auto;
+}
+
+
+/* ========================================
+   SECTION HEADER
+======================================== */
+
+.world-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 50px;
+
+    margin-bottom: 75px;
+}
+
+.world-eyebrow {
+    display: block;
+
+    margin-bottom: 25px;
+
+    color: #b69a67;
+
+    font-size: .7rem;
+    font-weight: 700;
+
+    letter-spacing: .28em;
+}
+
+.world-heading h2 {
+    font-family: 'Rye', Georgia, serif;
+
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+
+    font-weight: 400;
+
+    line-height: .95;
+
+    letter-spacing: -.04em;
+}
+
+.world-heading h2 span {
+    color: #b69a67;
+}
+
+.world-intro {
+    max-width: 350px;
+    padding-bottom: 8px;
+}
+
+.world-index {
+    display: block;
+
+    margin-bottom: 20px;
+
+    color: #b69a67;
+
+    font-size: .7rem;
+
+    letter-spacing: .2em;
+}
+
+.world-intro p {
+    color: rgba(232, 221, 204, .68);
+
+    font-size: .95rem;
+
+    line-height: 1.9;
+}
+
+
+/* ========================================
+   FEATURED LOCATION
+======================================== */
+
+.world-featured {
+    width: 100%;
+
+    margin-bottom: 22px;
+}
+
+.world-image {
+    position: relative;
+
+    width: 100%;
+    height: 650px;
+
+    overflow: hidden;
+
+    background: #211b13;
+}
+
+.world-image img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+}
+
+
+/* ========================================
+   IMAGE OVERLAY
+======================================== */
+
+.world-image-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        rgba(10, 8, 6, .95) 0%,
+        rgba(10, 8, 6, .35) 35%,
+        rgba(10, 8, 6, .05) 75%
+    );
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   IMAGE NUMBER
+======================================== */
+
+.world-image-number {
+    position: absolute;
+
+    top: 30px;
+    left: 35px;
+
+    color: rgba(255, 255, 255, .8);
+
+    font-family: 'Rye', Georgia, serif;
+
+    font-size: 1.2rem;
+
+    z-index: 2;
+}
+
+
+/* ========================================
+   FEATURED LOCATION INFO
+======================================== */
+
+.world-location-info {
+    position: absolute;
+
+    left: 55px;
+    bottom: 55px;
+
+    z-index: 2;
+
+    max-width: 650px;
+}
+
+.location-region {
+    display: block;
+
+    margin-bottom: 15px;
+
+    color: #c5a875;
+
+    font-size: .65rem;
+
+    font-weight: 700;
+
+    letter-spacing: .25em;
+}
+
+.world-location-info h3 {
+    color: #f2e7d5;
+
+    font-family: 'Rye', Georgia, serif;
+
+    font-size: clamp(3rem, 7vw, 6rem);
+
+    font-weight: 400;
+
+    line-height: 1;
+}
+
+.world-location-info p {
+    margin-top: 20px;
+
+    color: rgba(255, 255, 255, .75);
+
+    font-size: .95rem;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   REGION GRID
+======================================== */
+
+.world-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 22px;
+}
+
+
+/* ========================================
+   REGION CARDS
+======================================== */
+
+.world-card {
+    position: relative;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: #211b13;
+}
+
+.world-card-image {
+    position: relative;
+
+    height: 430px;
+
+    overflow: hidden;
+}
+
+.world-card-image img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 1s cubic-bezier(.2,.7,.2,1);
+}
+
+
+/* ========================================
+   CARD INFORMATION
+======================================== */
+
+.world-card-info {
+    position: absolute;
+
+    z-index: 2;
+
+    left: 30px;
+    right: 25px;
+    bottom: 30px;
+}
+
+.world-card-info h3 {
+    color: #f2e7d5;
+
+    font-family: 'Rye', Georgia, serif;
+
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+
+    font-weight: 400;
+}
+
+.world-card-info p {
+    max-width: 380px;
+
+    margin-top: 12px;
+
+    color: rgba(255, 255, 255, .7);
+
+    font-size: .85rem;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   HOVER ANIMATIONS
+======================================== */
+
+.world-featured:hover .world-image img {
+    transform: scale(1.045);
+}
+
+.world-card:hover .world-card-image img {
+    transform: scale(1.07);
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.world-footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-top: 70px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(182, 154, 103, .25);
+
+    color: rgba(182, 154, 103, .65);
+
+    font-size: .6rem;
+
+    letter-spacing: .18em;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .world-section {
+        padding: 110px 5%;
+    }
+
+    .world-image {
+        height: 520px;
+    }
+
+    .world-card-image {
+        height: 370px;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .world-section {
+        padding: 85px 6%;
+    }
+
+    .world-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 30px;
+
+        margin-bottom: 45px;
+    }
+
+    .world-heading h2 {
+        font-size: clamp(3rem, 13vw, 5rem);
+    }
+
+    .world-image {
+        height: 450px;
+    }
+
+    .world-location-info {
+        left: 25px;
+        right: 20px;
+        bottom: 30px;
+    }
+
+    .world-location-info h3 {
+        font-size: 3rem;
+    }
+
+    .world-grid {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .world-card-image {
+        height: 400px;
+    }
+
+    .world-card-info {
+        left: 22px;
+        bottom: 25px;
+    }
+
+    .world-footer {
+        flex-direction: column;
+
+        gap: 15px;
+
+        margin-top: 45px;
+    }
+
+}
