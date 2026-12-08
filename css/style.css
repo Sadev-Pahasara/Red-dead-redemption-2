@@ -532,3 +532,333 @@ h1, h2 {
     }
 
 }
+
+
+/* ========================================
+   STORY SECTION
+======================================== */
+
+.story-section {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+
+    padding: 120px 8%;
+
+    background: #100d09;
+
+    isolation: isolate;
+}
+
+
+/* ========================================
+   BACKGROUND IMAGE
+======================================== */
+
+.story-background {
+    position: absolute;
+    inset: 0;
+
+    z-index: -2;
+
+    background-image: url('../assets/story-bg.jpg');
+
+    background-size: cover;
+    background-position: center;
+
+    transform: scale(1.03);
+}
+
+
+/* ========================================
+   DARK OVERLAY
+======================================== */
+
+.story-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(12, 9, 6, .96) 0%,
+            rgba(12, 9, 6, .85) 40%,
+            rgba(12, 9, 6, .35) 100%
+        ),
+
+        linear-gradient(
+            0deg,
+            rgba(12, 9, 6, .9),
+            transparent 35%,
+            rgba(12, 9, 6, .25)
+        );
+}
+
+
+/* ========================================
+   MAIN CONTAINER
+======================================== */
+
+.story-container {
+    width: 100%;
+    max-width: 1450px;
+
+    margin: auto;
+}
+
+
+/* ========================================
+   STORY HEADING
+======================================== */
+
+.story-heading {
+    margin-bottom: 75px;
+}
+
+.story-eyebrow {
+    display: block;
+
+    margin-bottom: 25px;
+
+    color: #b69a67;
+
+    font-size: .7rem;
+    font-weight: 700;
+
+    letter-spacing: .3em;
+}
+
+.story-heading h2 {
+    color: #f2e7d5;
+
+    font-family: 'Rye', Georgia, serif;
+
+    font-size: clamp(3.5rem, 8vw, 8rem);
+
+    font-weight: 400;
+
+    line-height: .95;
+
+    letter-spacing: -.04em;
+}
+
+.story-heading h2 span {
+    color: #b69a67;
+}
+
+
+/* ========================================
+   STORY DETAILS
+======================================== */
+
+.story-details {
+    display: grid;
+
+    grid-template-columns: 1fr 1.2fr;
+
+    gap: 5rem;
+
+    max-width: 1050px;
+
+    margin-left: auto;
+}
+
+
+/* ========================================
+   STORY NUMBER
+======================================== */
+
+.story-number {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding-top: 10px;
+
+    border-top: 1px solid rgba(182, 154, 103, .5);
+
+    color: #b69a67;
+}
+
+.story-number span:first-child {
+    font-family: 'Rye', Georgia, serif;
+
+    font-size: 3rem;
+}
+
+.story-number span:last-child {
+    font-size: .65rem;
+
+    font-weight: 700;
+
+    letter-spacing: .25em;
+}
+
+
+/* ========================================
+   STORY DESCRIPTION
+======================================== */
+
+.story-description {
+    max-width: 570px;
+}
+
+.story-description h3 {
+    margin-bottom: 25px;
+
+    color: #e9d9bd;
+
+    font-family: 'Rye', Georgia, serif;
+
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+
+    font-weight: 400;
+}
+
+.story-description p {
+    margin-bottom: 20px;
+
+    color: rgba(232, 221, 204, .72);
+
+    font-size: 1rem;
+
+    line-height: 1.9;
+
+    letter-spacing: .015em;
+}
+
+
+/* ========================================
+   STORY LINK
+======================================== */
+
+.story-link {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    margin-top: 25px;
+
+    padding-bottom: 10px;
+
+    color: #c5a875;
+
+    border-bottom: 1px solid rgba(197, 168, 117, .6);
+
+    text-decoration: none;
+
+    font-size: .7rem;
+
+    font-weight: 700;
+
+    letter-spacing: .2em;
+
+    transition: .35s ease;
+}
+
+.story-link span {
+    font-size: 1rem;
+
+    transition: transform .35s ease;
+}
+
+.story-link:hover {
+    color: #f2e7d5;
+
+    border-color: #f2e7d5;
+}
+
+.story-link:hover span {
+    transform: translate(4px, -4px);
+}
+
+
+/* ========================================
+   STORY FOOTER
+======================================== */
+
+.story-footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-top: 100px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(197, 168, 117, .2);
+
+    color: rgba(197, 168, 117, .65);
+
+    font-size: .6rem;
+
+    letter-spacing: .18em;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .story-section {
+        padding: 100px 7%;
+    }
+
+    .story-heading {
+        margin-bottom: 55px;
+    }
+
+    .story-details {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+        margin-left: 0;
+    }
+
+    .story-number span:first-child {
+        font-size: 2rem;
+    }
+
+    .story-footer {
+        flex-direction: column;
+
+        margin-top: 65px;
+
+        gap: 15px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .story-section {
+        padding: 85px 6%;
+    }
+
+    .story-heading h2 {
+        font-size: clamp(3rem, 13vw, 4.5rem);
+    }
+
+    .story-description p {
+        font-size: .9rem;
+    }
+
+}
