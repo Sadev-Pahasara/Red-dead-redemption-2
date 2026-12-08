@@ -67,6 +67,10 @@
 
     function setupSmoothScrolling() {
 
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+
         if (typeof window.Lenis !== 'function') {
             console.error('Lenis could not be loaded. Using native scrolling.');
             return;
@@ -88,13 +92,24 @@
 
     }
 
-    setupSmoothScrolling();
+    if (document.documentElement.classList.contains('preloader-active')) {
+        window.addEventListener(
+            'rdr2:preloader-complete',
+            setupSmoothScrolling,
+            { once: true }
+        );
+    } else {
+        setupSmoothScrolling();
+    }
 
     const ctx = canvas.getContext('2d', {
         alpha: false
     });
 
     const images = [];
+    const frameBatchSize = 12;
+    let loadedCount = 0;
+    let failedFrames = [];
 
     const state = {
         frame: 0
@@ -291,54 +306,103 @@
        PRELOAD ALL FRAMES
     ======================================== */
 
-    function preloadFrames() {
+    function loadFrame(index) {
 
-        let loadedCount = 0;
+        return new Promise((resolve) => {
 
-        return Promise.all(
+            const image = new Image();
 
-            Array.from(
-                { length: CONFIG.frameCount },
-                (_, index) => {
+            images[index] = image;
 
-                    return new Promise((resolve, reject) => {
+            image.onload = () => {
 
-                        const image = new Image();
+                loadedCount++;
 
-                        images[index] = image;
+                updateLoading(
+                    loadedCount,
+                    CONFIG.frameCount
+                );
 
-                        image.onload = () => {
-
-                            loadedCount++;
-
-                            updateLoading(
-                                loadedCount,
-                                CONFIG.frameCount
-                            );
-
-                            resolve();
-
-                        };
-
-                        image.onerror = () => {
-
-                            reject(
-                                new Error(
-                                    `Could not load ${getFramePath(index + 1)}`
-                                )
-                            );
-
-                        };
-
-                        image.src = getFramePath(index + 1);
-
-                    });
-
+                if (
+                    animationReady &&
+                    Math.round(state.frame) === index
+                ) {
+                    requestRender();
                 }
 
-            )
+                resolve(true);
 
-        );
+            };
+
+            image.onerror = () => {
+
+                loadedCount++;
+                failedFrames.push(getFramePath(index + 1));
+
+                updateLoading(
+                    loadedCount,
+                    CONFIG.frameCount
+                );
+
+                resolve(false);
+
+            };
+
+            image.src = getFramePath(index + 1);
+
+        });
+
+    }
+
+
+    async function preloadRemainingFrames() {
+
+        for (
+            let firstIndex = 1;
+            firstIndex < CONFIG.frameCount;
+            firstIndex += frameBatchSize
+        ) {
+
+            const batch = [];
+            const batchEnd = Math.min(
+                firstIndex + frameBatchSize,
+                CONFIG.frameCount
+            );
+
+            for (let index = firstIndex; index < batchEnd; index++) {
+                batch.push(loadFrame(index));
+            }
+
+            await Promise.all(batch);
+
+        }
+
+        if (failedFrames.length) {
+            console.warn(
+                `Could not load ${failedFrames.length} cinematic frame(s):`,
+                failedFrames
+            );
+        } else {
+            console.log(
+                `Successfully loaded ${CONFIG.frameCount} frames.`
+            );
+        }
+
+    }
+
+
+    function signalEssentialAssetsReady(frameLoaded) {
+
+        window.dispatchEvent(new CustomEvent(
+            'rdr2:essential-assets-ready',
+            {
+                detail: {
+                    loaded: 1,
+                    total: 1,
+                    failed: frameLoaded ? 0 : 1
+                }
+            }
+        ));
 
     }
 
@@ -489,53 +553,34 @@
 
         try {
 
-            // LOAD ALL IMAGES
-
-            await preloadFrames();
-
-
-            // ENABLE ANIMATION
+            const firstFrameLoaded = await loadFrame(0);
 
             animationReady = true;
-
-
-            // DRAW FIRST FRAME
-
             state.frame = 0;
-
             renderFrame();
-
-
-            // REMOVE LOADING INDICATOR
 
             loading?.classList.add('hidden');
 
-
-            // SETUP GSAP
-
             setupScrollAnimation();
+            signalEssentialAssetsReady(firstFrameLoaded);
 
+            console.log('RDR2 scroll animation is ready.');
 
-            console.log(
-                `Successfully loaded ${CONFIG.frameCount} frames.`
-            );
-
-            console.log(
-                'RDR2 scroll animation is ready.'
-            );
+            preloadRemainingFrames().catch((error) => {
+                console.error('Cinematic frame loading failed.', error);
+            });
 
         } catch (error) {
 
-            console.error(error);
+            console.error('Could not initialize the cinematic animation.', error);
 
             if (loading) {
-
                 loading.classList.remove('hidden');
-
                 loading.textContent =
                     'Frame loading failed. Check your assets/frames folder.';
-
             }
+
+            signalEssentialAssetsReady(false);
 
         }
 

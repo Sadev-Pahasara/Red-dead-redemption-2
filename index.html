@@ -7,14 +7,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#100d09">
 
+    <script>
+        document.documentElement.classList.add('preloader-active');
+    </script>
+
     <title>Red Dead Redemption II | A Journey West</title>
 
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
 </head>
 
 <body>
+
+    <div
+        class="preloader"
+        id="preloader"
+        role="status"
+        aria-live="polite"
+        aria-label="Loading Red Dead Redemption II">
+        <div class="preloader__frame">
+            <span class="preloader__eyebrow">A JOURNEY INTO THE FRONTIER</span>
+            <h2 class="preloader__title">RED DEAD REDEMPTION II</h2>
+            <p class="preloader__subtitle">THE WEST WAS NEVER THIS WILD.</p>
+
+            <div class="preloader__progress">
+                <div class="preloader__progress-meta">
+                    <span class="preloader__status">PREPARING THE FRONTIER</span>
+                    <span class="preloader__percent">0%</span>
+                </div>
+                <div
+                    class="preloader__track"
+                    role="progressbar"
+                    aria-label="Essential asset loading progress"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0">
+                    <div class="preloader__bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- <nav class="navbar">
         <div class="container">
@@ -142,7 +176,7 @@
 
 
                 <!-- CHAPTER LABEL -->
-                <div class="chapter-label">
+                <div class="chapter-label" data-aos="fade-left">
 
                     <span>CHAPTER I</span>
 
@@ -151,14 +185,14 @@
                 </div>
 
                 <!-- FRAME PROGRESS -->
-                <div class="video-caption">
+                <div class="video-caption" data-aos="fade-in">
 
                     <span>RED DEAD REDEMPTION II</span>
 
                 </div>
 
                 <!-- SCROLL INDICATOR -->
-                <div class="scroll-indicator">
+                <div class="scroll-indicator" data-aos="fade-up">
 
                     <span>FOLLOW THE TRAIL</span>
 
@@ -184,7 +218,7 @@
             <div class="story-container">
 
                 <!-- Section Heading -->
-                <div class="story-heading">
+                <div class="story-heading" data-aos="fade-right">
 
                     <span class="story-eyebrow">
                         THE STORY OF AN OUTLAW
@@ -202,12 +236,12 @@
                 <!-- Story Content -->
                 <div class="story-details">
 
-                    <div class="story-number">
+                    <div class="story-number" data-aos="fade-up" data-aos-delay="100">
                         <span>01</span>
                         <span>THE BEGINNING</span>
                     </div>
 
-                    <div class="story-description">
+                    <div class="story-description" data-aos="fade-up">
 
                         <h3>
                             America, 1899.
@@ -266,7 +300,7 @@
                 <!-- SECTION HEADER -->
                 <div class="characters-header">
 
-                    <div class="characters-heading">
+                    <div class="characters-heading" data-aos="fade-right">
 
                         <span class="characters-eyebrow">
                             THE PEOPLE OF THE FRONTIER
@@ -279,7 +313,7 @@
 
                     </div>
 
-                    <p class="characters-intro">
+                    <p class="characters-intro" data-aos="fade-left">
                         Every outlaw has a past.
                         Every legend has a story.
                         Discover the people who shaped
@@ -294,7 +328,7 @@
 
 
                     <!-- ARTHUR MORGAN -->
-                    <article class="character-card character-featured">
+                    <article class="character-card character-featured" data-aos="zoom-in">
 
                         <div class="character-image">
 
@@ -328,7 +362,7 @@
 
 
                     <!-- DUTCH VAN DER LINDE -->
-                    <article class="character-card">
+                    <article class="character-card" data-aos="zoom-in" data-aos-delay="80">
 
                         <div class="character-image">
 
@@ -362,7 +396,7 @@
 
 
                     <!-- JOHN MARSTON -->
-                    <article class="character-card">
+                    <article class="character-card" data-aos="zoom-in" data-aos-delay="160">
 
                         <div class="character-image">
 
@@ -395,7 +429,7 @@
 
 
                     <!-- SADIE ADLER -->
-                    <article class="character-card">
+                    <article class="character-card" data-aos="zoom-in" data-aos-delay="240">
 
                         <div class="character-image">
 
@@ -429,7 +463,7 @@
 
 
                     <!-- HOSEA MATTHEWS -->
-                    <article class="character-card">
+                    <article class="character-card" data-aos="zoom-in" data-aos-delay="320">
 
                         <div class="character-image">
 
@@ -462,7 +496,7 @@
 
 
                     <!-- CHARLES SMITH -->
-                    <article class="character-card">
+                    <article class="character-card" data-aos="zoom-in" data-aos-delay="400">
 
                         <div class="character-image">
 
@@ -518,7 +552,7 @@
                 <!-- SECTION HEADER -->
                 <div class="world-header">
 
-                    <div class="world-heading">
+                    <div class="world-heading" data-aos="fade-right">
 
                         <span class="world-eyebrow">
                             THE AMERICAN FRONTIER · 1899
@@ -532,7 +566,7 @@
 
                     </div>
 
-                    <div class="world-intro">
+                    <div class="world-intro" data-aos="fade-left">
                         <span class="world-index">01 / 05</span>
 
                         <p>
@@ -548,7 +582,7 @@
 
 
                 <!-- FEATURED LOCATION -->
-                <div class="world-featured">
+                <div class="world-featured" data-aos="fade-up">
 
                     <div class="world-image">
                         <img
@@ -586,7 +620,7 @@
 
 
                     <!-- WEST ELIZABETH -->
-                    <article class="world-card">
+                    <article class="world-card" data-aos="fade-up">
 
                         <div class="world-card-image">
 
@@ -621,7 +655,7 @@
 
 
                     <!-- NEW HANOVER -->
-                    <article class="world-card">
+                    <article class="world-card" data-aos="fade-up" data-aos-delay="100">
 
                         <div class="world-card-image">
 
@@ -656,7 +690,7 @@
 
 
                     <!-- LEMOYNE -->
-                    <article class="world-card">
+                    <article class="world-card" data-aos="fade-up" data-aos-delay="200">
 
                         <div class="world-card-image">
 
@@ -691,7 +725,7 @@
 
 
                     <!-- NEW AUSTIN -->
-                    <article class="world-card">
+                    <article class="world-card" data-aos="fade-up" data-aos-delay="300">
 
                         <div class="world-card-image">
 
@@ -744,7 +778,7 @@
 
         <section class="gang-section" id="gang">
 
-            <div class="gang-header">
+            <div class="gang-header" data-aos="fade-up">
                 <span class="gang-eyebrow">OUTLAWS. BROTHERS. FAMILY.</span>
                 <h2>THE VAN DER LINDE <span>GANG</span></h2>
                 <p>
@@ -755,7 +789,7 @@
 
             <div class="gang-feature">
 
-                <div class="gang-feature-image">
+                <div class="gang-feature-image" data-aos="fade-right">
                     <img src="assets/gang/van-der-linde-gang.jpg"
                         alt="The Van der Linde gang">
                     <div class="gang-image-overlay"></div>
@@ -766,7 +800,7 @@
                     </div>
                 </div>
 
-                <div class="gang-feature-info">
+                <div class="gang-feature-info" data-aos="fade-left">
                     <span class="gang-label">A FAMILY OF OUTLAWS</span>
                     <h3>MORE THAN<br>A GANG.</h3>
 
@@ -796,7 +830,7 @@
 
             <div class="gang-members">
 
-                <div class="gang-member">
+                <div class="gang-member" data-aos="zoom-in">
                     <img src="assets/gang/dutch.jpg" alt="Dutch van der Linde">
                     <div class="gang-member-info">
                         <span>THE LEADER</span>
@@ -804,7 +838,7 @@
                     </div>
                 </div>
 
-                <div class="gang-member">
+                <div class="gang-member" data-aos="zoom-in" data-aos-delay="100">
                     <img src="assets/gang/arthur.jpg" alt="Arthur Morgan">
                     <div class="gang-member-info">
                         <span>THE ENFORCER</span>
@@ -812,7 +846,7 @@
                     </div>
                 </div>
 
-                <div class="gang-member">
+                <div class="gang-member" data-aos="zoom-in" data-aos-delay="200">
                     <img src="assets/gang/john.jpg" alt="John Marston">
                     <div class="gang-member-info">
                         <span>THE SURVIVOR</span>
@@ -820,7 +854,7 @@
                     </div>
                 </div>
 
-                <div class="gang-member">
+                <div class="gang-member" data-aos="zoom-in" data-aos-delay="300">
                     <img src="assets/gang/hosea.jpg" alt="Hosea Matthews">
                     <div class="gang-member-info">
                         <span>THE STRATEGIST</span>
@@ -846,7 +880,7 @@
                 <!-- HEADER -->
                 <div class="gallery-header">
 
-                    <div class="gallery-heading">
+                    <div class="gallery-heading" data-aos="fade-right">
                         <span class="gallery-eyebrow">
                             MOMENTS FROM THE FRONTIER
                         </span>
@@ -857,7 +891,7 @@
                         </h2>
                     </div>
 
-                    <div class="gallery-intro">
+                    <div class="gallery-intro" data-aos="fade-left">
                         <span>1899 — 1907</span>
 
                         <p>
@@ -901,7 +935,7 @@
 
 
                     <!-- IMAGE 01 -->
-                    <div class="gallery-item gallery-large" data-category="landscape">
+                    <div class="gallery-item gallery-large" data-category="landscape" data-aos="fade-up">
 
                         <img src="assets/gallery/gallery-01.jpg"
                             alt="American frontier mountains"
@@ -918,7 +952,7 @@
 
 
                     <!-- IMAGE 02 -->
-                    <div class="gallery-item" data-category="characters">
+                    <div class="gallery-item" data-category="characters" data-aos="fade-up" data-aos-delay="50">
 
                         <img src="assets/gallery/gallery-02.jpg"
                             alt="Arthur Morgan"
@@ -935,7 +969,7 @@
 
 
                     <!-- IMAGE 03 -->
-                    <div class="gallery-item" data-category="landscape">
+                    <div class="gallery-item" data-category="landscape" data-aos="fade-up" data-aos-delay="100">
 
                         <img src="assets/gallery/gallery-03.jpg"
                             alt="Western wilderness"
@@ -952,7 +986,7 @@
 
 
                     <!-- IMAGE 04 -->
-                    <div class="gallery-item gallery-tall" data-category="towns">
+                    <div class="gallery-item gallery-tall" data-category="towns" data-aos="fade-up" data-aos-delay="150">
 
                         <img src="assets/gallery/gallery-04.jpg"
                             alt="Saint Denis streets"
@@ -969,7 +1003,7 @@
 
 
                     <!-- IMAGE 05 -->
-                    <div class="gallery-item" data-category="wildlife">
+                    <div class="gallery-item" data-category="wildlife" data-aos="fade-up" data-aos-delay="200">
 
                         <img src="assets/gallery/gallery-05.jpg"
                             alt="Wild horses in the frontier"
@@ -986,7 +1020,7 @@
 
 
                     <!-- IMAGE 06 -->
-                    <div class="gallery-item gallery-wide" data-category="characters">
+                    <div class="gallery-item gallery-wide" data-category="characters" data-aos="fade-up" data-aos-delay="250">
 
                         <img src="assets/gallery/gallery-06.jpg"
                             alt="Van der Linde gang"
@@ -1003,7 +1037,7 @@
 
 
                     <!-- IMAGE 07 -->
-                    <div class="gallery-item" data-category="landscape">
+                    <div class="gallery-item" data-category="landscape" data-aos="fade-up" data-aos-delay="300">
 
                         <img src="assets/gallery/gallery-07.jpg"
                             alt="Western sunset"
@@ -1020,7 +1054,7 @@
 
 
                     <!-- IMAGE 08 -->
-                    <div class="gallery-item" data-category="wildlife">
+                    <div class="gallery-item" data-category="wildlife" data-aos="fade-up" data-aos-delay="350">
 
                         <img src="assets/gallery/gallery-08.jpg"
                             alt="Wildlife in the forest"
@@ -1060,7 +1094,7 @@
             <div class="about-container">
 
                 <!-- LEFT CONTENT -->
-                <div class="about-content">
+                <div class="about-content" data-aos="fade-up">
 
                     <p class="about-eyebrow">
                         <span></span>
@@ -1093,9 +1127,9 @@
                 </div>
 
                 <!-- RIGHT INFORMATION -->
-                <div class="about-info">
+                <div class="about-info" data-aos="fade-left">
 
-                    <div class="about-info-item">
+                    <div class="about-info-item" data-aos="fade-left">
                         <span class="info-number">01</span>
                         <div>
                             <h3>THE YEAR</h3>
@@ -1103,7 +1137,7 @@
                         </div>
                     </div>
 
-                    <div class="about-info-item">
+                    <div class="about-info-item" data-aos="fade-left" data-aos-delay="100">
                         <span class="info-number">02</span>
                         <div>
                             <h3>THE WORLD</h3>
@@ -1111,7 +1145,7 @@
                         </div>
                     </div>
 
-                    <div class="about-info-item">
+                    <div class="about-info-item" data-aos="fade-left" data-aos-delay="200">
                         <span class="info-number">03</span>
                         <div>
                             <h3>THE JOURNEY</h3>
@@ -1131,7 +1165,7 @@
 
         </section>
 
-        <footer class="outro">
+        <footer class="outro" data-aos="fade-up">
 
             <div class="outro-content">
 
@@ -1173,7 +1207,12 @@
 
     <!-- LENIS SMOOTH SCROLL -->
     <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
-    <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+
+    <!-- AOS SCROLL REVEALS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- PRELOADER -->
+    <script src="js/preloader.js"></script>
 
     <!-- CUSTOM JAVASCRIPT -->
     <script src="js/script.js"></script>
