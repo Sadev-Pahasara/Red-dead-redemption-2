@@ -2351,3 +2351,257 @@ h1, h2 {
     }
 
 }
+
+/* ==============================
+   ABOUT SECTION
+================================ */
+
+.about-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #100d09;
+    color: #f3eadb;
+    padding: 120px 8%;
+}
+
+/* BACKGROUND */
+
+.about-background {
+    position: absolute;
+    inset: 0;
+
+    background:
+        url("../assets/about/about-bg.jpg")
+        center / cover no-repeat;
+
+    opacity: 0.42;
+    transform: scale(1.02);
+}
+
+.about-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(12, 9, 6, 0.98) 0%,
+            rgba(12, 9, 6, 0.88) 45%,
+            rgba(12, 9, 6, 0.45) 100%
+        ),
+        linear-gradient(
+            0deg,
+            #100d09 0%,
+            transparent 30%,
+            transparent 75%,
+            rgba(16, 13, 9, 0.7) 100%
+        );
+}
+
+/* CONTAINER */
+
+.about-container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 100px;
+}
+
+/* LEFT CONTENT */
+
+.about-content {
+    max-width: 680px;
+}
+
+.about-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #b69a67;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+
+    margin-bottom: 28px;
+}
+
+.about-eyebrow span {
+    width: 35px;
+    height: 1px;
+    background: #b69a67;
+}
+
+.about-content h2 {
+    font-family: "Rye", serif;
+    font-size: clamp(42px, 5.5vw, 82px);
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: -2px;
+
+    margin-bottom: 35px;
+}
+
+.about-content h2 span {
+    color: #b69a67;
+}
+
+.about-description {
+    max-width: 580px;
+
+    color: rgba(243, 234, 219, 0.72);
+    font-size: 15px;
+    line-height: 1.9;
+    letter-spacing: 0.3px;
+
+    margin-bottom: 18px;
+}
+
+/* BUTTON */
+
+.about-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+
+    margin-top: 25px;
+    padding: 17px 23px;
+
+    border: 1px solid rgba(182, 154, 103, 0.6);
+
+    color: #e8d6b5;
+    text-decoration: none;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    transition: 0.35s ease;
+}
+
+.about-button span {
+    font-size: 18px;
+    transition: transform 0.35s ease;
+}
+
+.about-button:hover {
+    background: #b69a67;
+    color: #100d09;
+}
+
+.about-button:hover span {
+    transform: translate(4px, -4px);
+}
+
+/* RIGHT INFORMATION */
+
+.about-info {
+    border-left: 1px solid rgba(182, 154, 103, 0.35);
+    padding-left: 35px;
+}
+
+.about-info-item {
+    display: flex;
+    gap: 22px;
+
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(182, 154, 103, 0.2);
+}
+
+.about-info-item:first-child {
+    padding-top: 0;
+}
+
+.about-info-item:last-child {
+    border-bottom: none;
+}
+
+.info-number {
+    color: #b69a67;
+    font-family: "Rye", serif;
+    font-size: 20px;
+}
+
+.about-info-item h3 {
+    color: #e8d6b5;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.about-info-item p {
+    color: rgba(243, 234, 219, 0.58);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* BOTTOM DETAILS */
+
+.about-bottom {
+    position: absolute;
+    z-index: 2;
+
+    left: 8%;
+    right: 8%;
+    bottom: 35px;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: rgba(243, 234, 219, 0.4);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .about-section {
+        padding: 100px 7%;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .about-info {
+        max-width: 600px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .about-content h2 {
+        font-size: 43px;
+    }
+
+    .about-description {
+        font-size: 13px;
+    }
+
+    .about-info {
+        padding-left: 20px;
+    }
+
+    .about-bottom {
+        left: 7%;
+        right: 7%;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+}
