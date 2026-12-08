@@ -559,3 +559,50 @@
     init();
 
 })();
+
+
+/* ========================================
+   GALLERY FILTERS
+======================================== */
+
+(() => {
+
+    const filters = document.querySelectorAll('.gallery-filter');
+    const items = document.querySelectorAll('.gallery-item');
+
+    if (!filters.length || !items.length) return;
+
+    filters.forEach(filter => {
+
+        filter.addEventListener('click', () => {
+
+            const category = filter.dataset.filter;
+
+            // Update active button
+            filters.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            filter.classList.add('active');
+
+            // Filter gallery items
+            items.forEach(item => {
+
+                const itemCategory = item.dataset.category;
+
+                const shouldShow =
+                    category === 'all' ||
+                    itemCategory === category;
+
+                item.classList.toggle(
+                    'is-hidden',
+                    !shouldShow
+                );
+
+            });
+
+        });
+
+    });
+
+})();
