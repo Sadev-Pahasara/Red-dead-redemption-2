@@ -3088,7 +3088,7 @@ html.preloader-active body {
 @media (max-width: 768px) {
     .soundtrack-player {
         right: 16px;
-        bottom: 5rem;
+        bottom: 6rem;
         width: min(320px, calc(100% - 32px));
         padding: 7px 8px;
     }
