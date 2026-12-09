@@ -128,6 +128,7 @@ h1, h2 {
 
     width: 100%;
     height: 400vh;
+    height: 400svh;
 
     background: #100d09;
 }
@@ -295,6 +296,7 @@ h1, h2 {
 
     right: clamp(1rem, 4vw, 3rem);
     bottom: clamp(1rem, 4vh, 2.5rem);
+    bottom: clamp(1rem, 4svh, 2.5rem);
     left: clamp(1rem, 4vw, 3rem);
 
     display: flex;
@@ -470,6 +472,7 @@ h1, h2 {
 
     .scroll-scene {
         height: 300vh;
+        height: 300svh;
     }
 
     .story-panel {
@@ -2750,6 +2753,7 @@ html.preloader-active body {
     position: absolute;
     right: clamp(16px, 3vw, 40px);
     bottom: clamp(7rem, 12vh, 8.5rem);
+    bottom: clamp(7rem, 12svh, 8.5rem);
     z-index: 6;
     width: min(380px, calc(100% - 32px));
     padding: 13px;

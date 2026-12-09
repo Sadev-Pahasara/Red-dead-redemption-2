@@ -65,6 +65,10 @@
 
     gsap.registerPlugin(ScrollTrigger);
 
+    ScrollTrigger.config({
+        autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load'
+    });
+
     function setupSmoothScrolling() {
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -120,6 +124,11 @@
     let animationReady = false;
 
     let renderPending = false;
+    let lastCanvasWidth = 0;
+    let lastCanvasHeight = 0;
+    let lastPixelRatio = 0;
+    let resizeFrame = null;
+    let scrollRefreshTimer = null;
 
 
     /* ========================================
@@ -172,9 +181,26 @@
         );
 
         const { width, height } = canvas.parentElement.getBoundingClientRect();
+        const stageSizeChanged =
+            width !== lastCanvasWidth ||
+            height !== lastCanvasHeight;
+        const canvasWidth = Math.round(width * pixelRatio);
+        const canvasHeight = Math.round(height * pixelRatio);
 
-        canvas.width = Math.round(width * pixelRatio);
-        canvas.height = Math.round(height * pixelRatio);
+        lastCanvasWidth = width;
+        lastCanvasHeight = height;
+
+        if (
+            canvas.width === canvasWidth &&
+            canvas.height === canvasHeight &&
+            lastPixelRatio === pixelRatio
+        ) {
+            return stageSizeChanged;
+        }
+
+        canvas.width = canvasWidth;
+        canvas.height = canvasHeight;
+        lastPixelRatio = pixelRatio;
 
         canvas.style.width = '100%';
         canvas.style.height = '100%';
@@ -191,6 +217,31 @@
         if (animationReady) {
             requestRender();
         }
+
+        return stageSizeChanged;
+
+    }
+
+
+    function handleViewportResize() {
+
+        if (resizeFrame !== null) return;
+
+        resizeFrame = window.requestAnimationFrame(() => {
+
+            resizeFrame = null;
+
+            const stageSizeChanged = resizeCanvas();
+
+            if (!stageSizeChanged || !animationTimeline) return;
+
+            window.clearTimeout(scrollRefreshTimer);
+            scrollRefreshTimer = window.setTimeout(() => {
+                scrollRefreshTimer = null;
+                ScrollTrigger.refresh();
+            }, 150);
+
+        });
 
     }
 
@@ -592,8 +643,16 @@
 
     window.addEventListener(
         'resize',
-        resizeCanvas
+        handleViewportResize
     );
+
+    const stageResizeObserver = typeof window.ResizeObserver === 'function'
+        ? new window.ResizeObserver(handleViewportResize)
+        : null;
+
+    if (stageResizeObserver) {
+        stageResizeObserver.observe(canvas.parentElement);
+    }
 
 
     /* ========================================
