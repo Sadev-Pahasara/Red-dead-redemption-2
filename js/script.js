@@ -709,3 +709,33 @@
     });
 
 })();
+
+
+/* =====================================
+   INTRO HERO ANIMATION
+===================================== */
+
+function initIntroHero() {
+
+    if (!window.gsap) return;
+
+    const intro = document.querySelector('.intro-hero');
+
+    if (!intro) return;
+
+    const elements = intro.querySelectorAll(
+        '.intro-eyebrow, h1, .intro-description, .intro-explore, .intro-bottom'
+    );
+
+    gsap.from(elements, {
+        opacity: 0,
+        y: 35,
+        duration: 1.2,
+        stagger: 0.15,
+        ease: 'power3.out',
+        delay: 0.3
+    });
+
+}
+
+initIntroHero();

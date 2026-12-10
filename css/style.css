@@ -108,6 +108,185 @@ body::-webkit-scrollbar {
     color: #fff;
 }
 
+.intro-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: url('../assets/bg.jpg');
+    background-size: cover;
+    background-position: center 40%;
+    color: #f4ead5;
+}
+
+.intro-background {
+    position: absolute;
+    inset: 0;
+
+    background-image: url('../assets/images/rdr2-hero.jpg');
+    background-size: cover;
+    background-position: center 40%;
+
+    transform: scale(1.03);
+}
+
+/* DARK OVERLAY */
+
+.intro-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* CONTENT */
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 1200px;
+
+    text-align: center;
+}
+
+/* EYEBROW */
+
+.intro-eyebrow {
+    margin-bottom: 25px;
+
+    color: #c4a66b;
+
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .35em;
+}
+
+/* HEADING */
+
+.intro-content h1 {
+    font-family: Georgia, serif;
+
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    font-weight: 700;
+
+    line-height: .85;
+    letter-spacing: -.06em;
+}
+
+.intro-content h1 span {
+    color: #c4a66b;
+}
+
+/* DESCRIPTION */
+
+.intro-description {
+    margin-top: 35px;
+
+    color: rgba(255,255,255,.8);
+
+    font-size: .75rem;
+    letter-spacing: .22em;
+    line-height: 1.8;
+}
+
+/* EXPLORE LINK */
+
+.intro-explore {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 55px;
+
+    color: #d5bd8c;
+    text-decoration: none;
+
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+
+    transition: color .3s ease;
+}
+
+.intro-explore:hover {
+    color: #fff;
+}
+
+.intro-arrow {
+    font-size: 1.5rem;
+    animation: introBounce 1.5s infinite;
+}
+
+@keyframes introBounce {
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+/* BOTTOM INFORMATION */
+
+.intro-bottom {
+    position: absolute;
+    z-index: 2;
+
+    left: 5%;
+    right: 5%;
+    bottom: 35px;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: rgba(255,255,255,.65);
+
+    font-size: .6rem;
+    letter-spacing: .2em;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .intro-content {
+        width: 90%;
+    }
+
+    .intro-content h1 {
+        font-size: clamp(3.2rem, 13vw, 6rem);
+    }
+
+    .intro-description {
+        max-width: 320px;
+        margin: 25px auto 0;
+
+        font-size: .65rem;
+    }
+
+    .intro-bottom {
+        bottom: 25px;
+
+        font-size: .48rem;
+        letter-spacing: .1em;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .intro-bottom {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+}
+
 .eyebrow {
     color: #c8a66b;
 
