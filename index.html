@@ -12,6 +12,7 @@
 
     <script>
         document.documentElement.classList.add('preloader-active');
+        history.scrollRestoration = 'manual';
     </script>
 
     <title>Red Dead Redemption II | A Journey West</title>
@@ -54,6 +55,39 @@
             </div>
         </div>
     </div>
+
+    <aside
+        class="journey-tracker"
+        id="journey-tracker"
+        aria-label="Journey progress">
+        <div class="journey-tracker__rail">
+            <div class="journey-tracker__base-line" aria-hidden="true"></div>
+            <div class="journey-tracker__progress-line" aria-hidden="true"></div>
+
+            <div class="journey-tracker__milestones">
+                <button class="journey-tracker__milestone" type="button" data-target="home" style="--position: 0%;" aria-label="Go to Home / Intro Hero" title="Home / Intro Hero"></button>
+                <button class="journey-tracker__milestone" type="button" data-target="watch-scene" style="--position: 14.2857%;" aria-label="Go to Cinematic Hero / The West" title="Cinematic Hero / The West"></button>
+                <button class="journey-tracker__milestone" type="button" data-target="story" style="--position: 28.5714%;" aria-label="Go to Story" title="Story"></button>
+                <button class="journey-tracker__milestone" type="button" data-target="characters" style="--position: 42.8571%;" aria-label="Go to Characters" title="Characters"></button>
+                <button class="journey-tracker__milestone" type="button" data-target="world" style="--position: 57.1429%;" aria-label="Go to Open World" title="Open World"></button>
+                <button class="journey-tracker__milestone" type="button" data-target="gang" style="--position: 71.4286%;" aria-label="Go to The Gang" title="The Gang"></button>
+                <button class="journey-tracker__milestone" type="button" data-target="gallery" style="--position: 85.7143%;" aria-label="Go to Gallery" title="Gallery"></button>
+                <button class="journey-tracker__milestone" type="button" data-target="about" style="--position: 100%;" aria-label="Go to About" title="About"></button>
+            </div>
+
+            <div class="journey-tracker__horse" aria-hidden="true">
+                <div class="journey-tracker__horse-motion">
+                    <img
+                        src="assets/images/horse-gallop1.png"
+                        alt=""
+                        width="256"
+                        height="256"
+                        draggable="false"
+                    >
+                </div>
+            </div>
+        </div>
+    </aside>
 
     <!-- <nav class="navbar">
         <div class="container">
@@ -1329,6 +1363,9 @@
 
     <!-- CUSTOM JAVASCRIPT -->
     <script src="js/script.js"></script>
+
+    <!-- JOURNEY PROGRESS TRACKER -->
+    <script src="js/journey-tracker.js"></script>
 
     <!-- SOUNDTRACK PLAYER -->
     <script src="js/music-player.js"></script>

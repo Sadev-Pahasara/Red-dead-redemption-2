@@ -94,6 +94,9 @@
 
         gsap.ticker.lagSmoothing(0);
 
+        window.rdr2Lenis = lenis;
+        window.dispatchEvent(new Event('rdr2:lenis-ready'));
+
     }
 
     if (document.documentElement.classList.contains('preloader-active')) {

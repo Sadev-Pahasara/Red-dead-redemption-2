@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rdr2-pwa-v1';
+const CACHE_NAME = 'rdr2-pwa-v6';
 const APP_SHELL = [
     './',
     './index.html',
@@ -6,6 +6,7 @@ const APP_SHELL = [
     './css/style.css',
     './js/preloader.js',
     './js/script.js',
+    './js/journey-tracker.js',
     './js/music-player.js',
     './assets/logo.png',
     './assets/icons/icon-192.png',

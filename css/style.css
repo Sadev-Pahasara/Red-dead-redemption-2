@@ -2940,6 +2940,256 @@ html.preloader-active body {
     }
 }
 
+/* ========================================
+   JOURNEY PROGRESS TRACKER
+======================================== */
+
+.journey-tracker {
+    position: fixed;
+    top: 12px;
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity .25s ease;
+}
+
+.preloader-active .journey-tracker {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.journey-tracker__rail {
+    position: relative;
+    width: calc(100% - 48px);
+    height: 54px;
+    margin: 0 auto;
+    pointer-events: auto;
+}
+
+.journey-tracker__base-line,
+.journey-tracker__progress-line {
+    position: absolute;
+    top: 31px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+}
+
+.journey-tracker__base-line {
+    background-image: linear-gradient(
+        to right,
+        rgba(173, 139, 89, .72) 35%,
+        transparent 35%
+    );
+    background-size: 7px 1px;
+    opacity: .72;
+}
+
+.journey-tracker__progress-line {
+    z-index: 1;
+    background: linear-gradient(90deg, #80613d, #d1ad72, #80613d);
+    box-shadow: 0 0 7px rgba(209, 173, 114, .28);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.journey-tracker__milestones {
+    position: absolute;
+    inset: 0;
+}
+
+.journey-tracker__milestone {
+    position: absolute;
+    top: 31px;
+    left: var(--position);
+    z-index: 2;
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 1px solid rgba(127, 101, 69, .9);
+    border-radius: 0;
+    background: #211a12;
+    cursor: pointer;
+    transform: translate(-50%, -50%) rotate(45deg);
+    transition:
+        border-color .22s ease,
+        background-color .22s ease,
+        box-shadow .22s ease,
+        scale .22s ease;
+}
+
+.journey-tracker__milestone::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.journey-tracker__milestone:hover,
+.journey-tracker__milestone:focus-visible {
+    border-color: #d1ad72;
+    background: #9a7950;
+    scale: 1.28;
+    outline: none;
+}
+
+.journey-tracker__milestone:focus-visible {
+    box-shadow: 0 0 0 2px rgba(16, 13, 9, .9), 0 0 0 3px rgba(209, 173, 114, .8);
+}
+
+.journey-tracker__milestone.is-upcoming {
+    border-color: rgba(110, 86, 58, .78);
+    background: #17120d;
+}
+
+.journey-tracker__milestone.is-completed {
+    border-color: #9c7b52;
+    background: #80613d;
+}
+
+.journey-tracker__milestone.is-active,
+.journey-tracker__milestone.is-selected {
+    border-color: #dfbd80;
+    background: #c89a59;
+    box-shadow:
+        0 0 8px rgba(209, 173, 114, .72),
+        0 0 16px rgba(128, 97, 61, .32);
+}
+
+.journey-tracker__milestone.is-active::after {
+    background: rgba(209, 173, 114, .12);
+    animation: journey-diamond-glow 2.2s ease-in-out infinite;
+}
+
+.journey-tracker__horse {
+    position: absolute;
+    top: 31px;
+    left: 0;
+    z-index: 5;
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+.journey-tracker__horse-motion {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+}
+
+.journey-tracker__horse img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    max-width: 32px;
+    max-height: 32px;
+    object-fit: contain;
+    object-position: center;
+    transform-origin: center;
+    animation: journeySpin 4s linear infinite;
+    user-select: none;
+}
+
+@keyframes journeySpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes journey-diamond-glow {
+    0%, 100% {
+        opacity: .12;
+        transform: scale(.8);
+    }
+
+    50% {
+        opacity: .38;
+        transform: scale(1.35);
+    }
+}
+
+@media (max-width: 768px) {
+    .journey-tracker {
+        top: 8px;
+    }
+
+    .journey-tracker__rail {
+        width: calc(100% - 24px);
+        height: 48px;
+    }
+
+    .journey-tracker__base-line,
+    .journey-tracker__progress-line {
+        top: 28px;
+    }
+
+    .journey-tracker__milestone {
+        top: 28px;
+        width: 8px;
+        height: 8px;
+    }
+
+    .journey-tracker__horse {
+        top: 28px;
+        width: 38px;
+        height: 38px;
+    }
+
+    .journey-tracker__horse img {
+        width: 26px;
+        height: 26px;
+        max-width: 26px;
+        max-height: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    .journey-tracker__rail {
+        width: calc(100% - 16px);
+    }
+
+    .journey-tracker__horse {
+        width: 34px;
+        height: 34px;
+    }
+
+    .journey-tracker__horse img {
+        width: 24px;
+        height: 24px;
+        max-width: 24px;
+        max-height: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .journey-tracker,
+    .journey-tracker__milestone {
+        transition: none;
+    }
+
+    .journey-tracker__milestone.is-active::after {
+        animation: none;
+    }
+}
+
 .soundtrack-player {
     position: absolute;
     right: clamp(16px, 3vw, 40px);
