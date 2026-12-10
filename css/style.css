@@ -849,7 +849,6 @@ h1, h2 {
     color: #b69a67;
 }
 
-
 /* ========================================
    STORY DETAILS
 ======================================== */
@@ -865,7 +864,6 @@ h1, h2 {
 
     margin-left: auto;
 }
-
 
 /* ========================================
    STORY NUMBER
@@ -899,7 +897,6 @@ h1, h2 {
     letter-spacing: .25em;
 }
 
-
 /* ========================================
    STORY DESCRIPTION
 ======================================== */
@@ -922,16 +919,11 @@ h1, h2 {
 
 .story-description p {
     margin-bottom: 20px;
-
     color: rgba(232, 221, 204, .72);
-
     font-size: 1rem;
-
     line-height: 1.9;
-
     letter-spacing: .015em;
 }
-
 
 /* ========================================
    STORY LINK
@@ -939,27 +931,16 @@ h1, h2 {
 
 .story-link {
     display: inline-flex;
-
     align-items: center;
-
     gap: 25px;
-
     margin-top: 25px;
-
     padding-bottom: 10px;
-
     color: #c5a875;
-
     border-bottom: 1px solid rgba(197, 168, 117, .6);
-
     text-decoration: none;
-
     font-size: .7rem;
-
     font-weight: 700;
-
     letter-spacing: .2em;
-
     transition: .35s ease;
 }
 
