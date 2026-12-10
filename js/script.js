@@ -115,10 +115,24 @@
         alpha: false
     });
 
-    const images = [];
-    const frameBatchSize = 12;
+    const frameCache = new Map();
+    const frameRequests = new Map();
+    const frameQueue = new Map();
+    const failedFrameSet = new Set();
+    const completedFrames = new Set();
+
+    const maxCacheFrames = 12;
+    const maxConcurrentLoads = 3;
+    const maxQueuedFrames = 24;
+    const initialPriorityFrameCount = 6;
+    const nearbyFrameRadius = 6;
+
     let loadedCount = 0;
-    let failedFrames = [];
+    let activeLoads = 0;
+    let backgroundCursor = 1;
+    let progressiveLoadingStarted = false;
+    let lastRequestedFrame = -1;
+    let scrollDirection = 1;
 
     const state = {
         frame: 0
@@ -286,7 +300,9 @@
             )
         );
 
-        const image = images[frameIndex];
+        scheduleFrameForScroll(frameIndex);
+
+        const image = getCachedFrame(frameIndex);
 
         if (
             !image ||
@@ -358,90 +374,336 @@
 
 
     /* ========================================
-       PRELOAD ALL FRAMES
+       PROGRESSIVE FRAME LOADING
     ======================================== */
 
-    function loadFrame(index) {
+    function getCachedFrame(index) {
 
-        return new Promise((resolve) => {
+        const image = frameCache.get(index);
 
-            const image = new Image();
+        if (!image) return null;
 
-            images[index] = image;
+        frameCache.delete(index);
+        frameCache.set(index, image);
 
-            image.onload = () => {
+        return image;
 
-                loadedCount++;
+    }
 
-                updateLoading(
-                    loadedCount,
-                    CONFIG.frameCount
-                );
 
-                if (
-                    animationReady &&
-                    Math.round(state.frame) === index
-                ) {
-                    requestRender();
-                }
+    function cacheFrame(index, image) {
 
-                resolve(true);
+        if (frameCache.has(index)) {
+            frameCache.delete(index);
+        } else if (frameCache.size >= maxCacheFrames) {
+            const oldestIndex = frameCache.keys().next().value;
+            frameCache.delete(oldestIndex);
+        }
 
-            };
+        frameCache.set(index, image);
 
-            image.onerror = () => {
+    }
 
-                loadedCount++;
-                failedFrames.push(getFramePath(index + 1));
 
-                updateLoading(
-                    loadedCount,
-                    CONFIG.frameCount
-                );
+    function updateCompletedFrame(index) {
 
-                resolve(false);
+        if (completedFrames.has(index)) return;
 
-            };
+        completedFrames.add(index);
+        loadedCount++;
 
-            image.src = getFramePath(index + 1);
+        updateLoading(
+            loadedCount,
+            CONFIG.frameCount
+        );
+
+    }
+
+
+    function resolveFrameRequest(index, loaded) {
+
+        const request = frameRequests.get(index);
+
+        if (!request) return;
+
+        frameRequests.delete(index);
+        request.resolve(loaded);
+
+    }
+
+
+    function startFrameLoad(index) {
+
+        const request = frameRequests.get(index);
+
+        if (!request) return;
+
+        activeLoads++;
+
+        const image = new Image();
+
+        image.onload = () => {
+
+            cacheFrame(index, image);
+            updateCompletedFrame(index);
+
+            activeLoads--;
+
+            resolveFrameRequest(index, true);
+
+            if (
+                animationReady &&
+                Math.round(state.frame) === index
+            ) {
+                requestRender();
+            }
+
+            pumpFrameQueue();
+
+        };
+
+        image.onerror = () => {
+
+            failedFrameSet.add(index);
+            console.warn(
+                `Could not load cinematic frame ${index + 1}.`,
+                getFramePath(index + 1)
+            );
+
+            updateCompletedFrame(index);
+
+            activeLoads--;
+
+            resolveFrameRequest(index, false);
+            pumpFrameQueue();
+
+        };
+
+        image.src = getFramePath(index + 1);
+
+    }
+
+
+    function getNextQueuedFrame() {
+
+        let nextIndex = null;
+        let nextPriority = Infinity;
+
+        frameQueue.forEach((priority, index) => {
+
+            if (priority < nextPriority) {
+                nextPriority = priority;
+                nextIndex = index;
+            }
 
         });
+
+        return nextIndex;
+
+    }
+
+
+    function queueFrame(index, priority) {
+
+        if (frameQueue.has(index)) {
+
+            const currentPriority = frameQueue.get(index);
+
+            if (priority < currentPriority) {
+                frameQueue.set(index, priority);
+            }
+
+            return true;
+
+        }
+
+        if (frameQueue.size < maxQueuedFrames) {
+            frameQueue.set(index, priority);
+            return true;
+        }
+
+        let evictedIndex = null;
+        let evictedPriority = -Infinity;
+
+        frameQueue.forEach((queuedPriority, queuedIndex) => {
+
+            if (queuedPriority > evictedPriority) {
+                evictedPriority = queuedPriority;
+                evictedIndex = queuedIndex;
+            }
+
+        });
+
+        if (priority >= evictedPriority) {
+            return false;
+        }
+
+        frameQueue.delete(evictedIndex);
+
+        const evictedRequest = frameRequests.get(evictedIndex);
+
+        if (evictedRequest) {
+            frameRequests.delete(evictedIndex);
+            evictedRequest.resolve(false);
+        }
+
+        frameQueue.set(index, priority);
+        return true;
+
+    }
+
+
+    function pumpFrameQueue() {
+
+        while (activeLoads < maxConcurrentLoads) {
+
+            let nextIndex = getNextQueuedFrame();
+
+            if (nextIndex === null && progressiveLoadingStarted) {
+
+                while (
+                    backgroundCursor < CONFIG.frameCount &&
+                    frameCache.has(backgroundCursor)
+                ) {
+                    backgroundCursor++;
+                }
+
+                if (
+                    backgroundCursor < CONFIG.frameCount &&
+                    !frameRequests.has(backgroundCursor) &&
+                    !failedFrameSet.has(backgroundCursor)
+                ) {
+                    const backgroundIndex = backgroundCursor;
+                    backgroundCursor++;
+                    loadFrame(
+                        backgroundIndex,
+                        1000 + backgroundIndex
+                    );
+                    continue;
+                }
+
+            }
+
+            if (nextIndex === null) break;
+
+            frameQueue.delete(nextIndex);
+            startFrameLoad(nextIndex);
+
+        }
+
+    }
+
+
+    function loadFrame(index, priority = 0) {
+
+        if (frameCache.has(index)) {
+            getCachedFrame(index);
+            return Promise.resolve(true);
+        }
+
+        if (failedFrameSet.has(index)) {
+            return Promise.resolve(false);
+        }
+
+        const existingRequest = frameRequests.get(index);
+
+        if (existingRequest) {
+
+            if (frameQueue.has(index)) {
+
+                const currentPriority = frameQueue.get(index);
+
+                if (priority < currentPriority) {
+                    frameQueue.set(index, priority);
+                }
+
+            }
+
+            return existingRequest.promise;
+
+        }
+
+        let resolveRequest;
+
+        const promise = new Promise((resolve) => {
+            resolveRequest = resolve;
+        });
+
+        frameRequests.set(index, {
+            promise,
+            resolve: resolveRequest
+        });
+
+        if (!queueFrame(index, priority)) {
+            resolveFrameRequest(index, false);
+        } else {
+            pumpFrameQueue();
+        }
+
+        return promise;
+
+    }
+
+
+    function scheduleFrameForScroll(frameIndex) {
+
+        if (lastRequestedFrame >= 0) {
+            scrollDirection =
+                frameIndex >= lastRequestedFrame ? 1 : -1;
+        }
+
+        lastRequestedFrame = frameIndex;
+
+        loadFrame(frameIndex, 0);
+
+        for (
+            let distance = 1;
+            distance <= nearbyFrameRadius;
+            distance++
+        ) {
+
+            const forwardIndex = frameIndex + distance;
+            const backwardIndex = frameIndex - distance;
+
+            const forwardPriority =
+                scrollDirection >= 0
+                    ? distance
+                    : nearbyFrameRadius + distance;
+
+            const backwardPriority =
+                scrollDirection < 0
+                    ? distance
+                    : nearbyFrameRadius + distance;
+
+            if (forwardIndex < CONFIG.frameCount) {
+                loadFrame(forwardIndex, forwardPriority);
+            }
+
+            if (backwardIndex >= 0) {
+                loadFrame(backwardIndex, backwardPriority);
+            }
+
+        }
 
     }
 
 
     async function preloadRemainingFrames() {
 
+        if (progressiveLoadingStarted) return;
+
+        progressiveLoadingStarted = true;
+
         for (
-            let firstIndex = 1;
-            firstIndex < CONFIG.frameCount;
-            firstIndex += frameBatchSize
+            let index = 1;
+            index < initialPriorityFrameCount;
+            index++
         ) {
-
-            const batch = [];
-            const batchEnd = Math.min(
-                firstIndex + frameBatchSize,
-                CONFIG.frameCount
-            );
-
-            for (let index = firstIndex; index < batchEnd; index++) {
-                batch.push(loadFrame(index));
-            }
-
-            await Promise.all(batch);
-
+            loadFrame(index, index);
         }
 
-        if (failedFrames.length) {
-            console.warn(
-                `Could not load ${failedFrames.length} cinematic frame(s):`,
-                failedFrames
-            );
-        } else {
-            console.log(
-                `Successfully loaded ${CONFIG.frameCount} frames.`
-            );
-        }
+        backgroundCursor = initialPriorityFrameCount;
+        pumpFrameQueue();
 
     }
 
