@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rdr2-pwa-v6';
+const CACHE_NAME = 'rdr2-pwa-v11';
 const APP_SHELL = [
     './',
     './index.html',

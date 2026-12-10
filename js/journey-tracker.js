@@ -47,6 +47,7 @@
     let trackerScrollTrigger = null;
     let resizeFrame = null;
     let trackerInitialized = false;
+    let milestoneRatios = [];
     const journeyState = {
         progress: 0
     };
@@ -62,13 +63,13 @@
             ease: 'power1.out',
             onUpdate: () => {
                 const railWidth = rail.getBoundingClientRect().width;
+                const coordinate = railWidth * journeyState.progress;
 
-                gsap.set(horseMotion, {
-                    x: railWidth * journeyState.progress
-                });
-                gsap.set(progressLine, {
-                    scaleX: journeyState.progress
-                });
+                updateMilestones(journeyState.progress);
+                horseMotion.style.transform =
+                    `translate3d(${coordinate}px, 0, 0)`;
+                progressLine.style.transform =
+                    `scaleX(${journeyState.progress})`;
             }
         })
         : null;
@@ -86,7 +87,52 @@
         });
     }
 
-    function updateMilestones(index) {
+    function getMilestoneRatios() {
+        const railRect = rail.getBoundingClientRect();
+        const railWidth = railRect.width;
+
+        if (!railWidth) return milestones.map(() => 0);
+
+        return milestones.map((milestone) => {
+            const milestoneRect = milestone.getBoundingClientRect();
+            const milestoneCenter =
+                milestoneRect.left - railRect.left +
+                milestoneRect.width / 2;
+
+            return Math.min(1, Math.max(0, milestoneCenter / railWidth));
+        });
+    }
+
+    function updateMilestonePositions() {
+        const metrics = getSectionMetrics();
+        const journeyEnd = metrics[metrics.length - 1]?.top || 0;
+
+        if (!journeyEnd) {
+            milestoneRatios = milestones.map(() => 0);
+            return;
+        }
+
+        metrics.forEach((metric, index) => {
+            const ratio = Math.min(1, Math.max(0, metric.top / journeyEnd));
+
+            milestones[index].style.setProperty(
+                '--position',
+                `${ratio * 100}%`
+            );
+        });
+
+        milestoneRatios = getMilestoneRatios();
+    }
+
+    function updateMilestones(progress) {
+        let index = 0;
+
+        milestoneRatios.forEach((threshold, milestoneIndex) => {
+            if (progress + 5e-5 >= threshold) {
+                index = milestoneIndex;
+            }
+        });
+
         milestones.forEach((milestone, milestoneIndex) => {
             const isActive = milestoneIndex === index;
             const isCompleted = milestoneIndex < index;
@@ -105,6 +151,8 @@
     }
 
     function setVisualPosition(progress) {
+        updateMilestones(progress);
+
         const railWidth = rail.getBoundingClientRect().width;
         const targetX = railWidth * progress;
 
@@ -171,8 +219,8 @@
             1,
             Math.max(0, (scrollTop - section.top) / sectionDistance)
         );
-        const journeyStart = sectionIndex / (metrics.length - 1);
-        const journeyEnd = (sectionIndex + 1) / (metrics.length - 1);
+        const journeyStart = milestoneRatios[sectionIndex];
+        const journeyEnd = milestoneRatios[sectionIndex + 1];
 
         return {
             progress: journeyStart +
@@ -182,23 +230,8 @@
     }
 
     function updateTracker(scrollProgress) {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const viewportMarker = scrollTop + window.innerHeight * 0.42;
-        const metrics = getSectionMetrics();
-        let index = sections.length - 1;
-
-        for (let i = 0; i < metrics.length; i += 1) {
-            const metric = metrics[i];
-
-            if (viewportMarker < metric.top + metric.height) {
-                index = i;
-                break;
-            }
-        }
-
         const journey = calculateJourneyProgress(scrollProgress);
 
-        updateMilestones(index);
         setVisualPosition(journey.progress);
     }
 
@@ -252,9 +285,10 @@
 
         trackerInitialized = true;
         resetInitialPosition();
+        updateMilestonePositions();
 
         trackerScrollTrigger = ScrollTrigger.create({
-            trigger: document.body,
+            trigger: document.documentElement,
             start: 'top top',
             end: 'bottom bottom',
             invalidateOnRefresh: true,
@@ -311,6 +345,7 @@
             ScrollTrigger.refresh();
 
             if (trackerScrollTrigger) {
+                updateMilestonePositions();
                 updateTracker(trackerScrollTrigger.progress);
             }
         });

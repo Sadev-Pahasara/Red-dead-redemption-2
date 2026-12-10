@@ -86,7 +86,7 @@
             syncTouch: false
         });
 
-        lenis.on('scroll', ScrollTrigger.update);
+        lenis.on('scroll', () => ScrollTrigger.update());
 
         gsap.ticker.add((time) => {
             lenis.raf(time * 1000);
