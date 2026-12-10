@@ -170,16 +170,16 @@ body::-webkit-scrollbar {
 /* HEADING */
 
 .intro-content h1 {
-    font-family: Georgia, serif;
-
+    font-family: 'Rye', Georgia, serif;
     font-size: clamp(3.5rem, 10vw, 9rem);
-    font-weight: 700;
+    font-weight: 300;
 
     line-height: .85;
     letter-spacing: -.06em;
 }
 
 .intro-content h1 span {
+    font-family: 'Rye', Georgia, serif;
     color: #c4a66b;
 }
 
