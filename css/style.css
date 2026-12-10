@@ -24,6 +24,16 @@ body {
     cursor: url('../assets/cursor.png'), auto;
 }
 
+[data-parallax-layer] {
+    translate: 0 var(--parallax-y, 0px) !important;
+}
+
+.parallax-image-wrap {
+    position: absolute;
+    inset: -48px 0;
+    overflow: hidden;
+}
+
 html,
 body {
     scrollbar-width: none;

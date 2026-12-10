@@ -1006,3 +1006,389 @@ function initIntroHero() {
 }
 
 initIntroHero();
+
+
+/* =====================================
+   CINEMATIC PARALLAX
+===================================== */
+
+function initCinematicParallax() {
+
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+
+    if (
+        !gsap ||
+        !ScrollTrigger ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+        return;
+    }
+
+    const lowPowerDevice =
+        (navigator.hardwareConcurrency &&
+            navigator.hardwareConcurrency <= 4) ||
+        (navigator.deviceMemory &&
+            navigator.deviceMemory <= 4);
+
+    function markParallaxLayer(element) {
+
+        if (!element) return null;
+
+        element.dataset.parallaxLayer = '';
+        gsap.set(element, {
+            '--parallax-y': '0px'
+        });
+
+        return element;
+
+    }
+
+    function wrapParallaxImage(image) {
+
+        if (
+            !image ||
+            image.parentElement?.classList.contains(
+                'parallax-image-wrap'
+            )
+        ) {
+            return image?.parentElement || null;
+        }
+
+        const wrapper = document.createElement('div');
+
+        wrapper.className = 'parallax-image-wrap';
+
+        image.parentNode.insertBefore(wrapper, image);
+        wrapper.appendChild(image);
+
+        return markParallaxLayer(wrapper);
+
+    }
+
+    function createParallaxTimeline(section, layers) {
+
+        if (!section || !layers.length) return;
+
+        const timeline = gsap.timeline({
+            scrollTrigger: {
+                trigger: section,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1,
+                invalidateOnRefresh: true
+            }
+        });
+
+        layers.forEach((layer) => {
+
+            const element = layer.element;
+
+            if (!element) return;
+
+            timeline.fromTo(
+                element,
+                {
+                    '--parallax-y': `${layer.from}px`
+                },
+                {
+                    '--parallax-y': `${layer.to}px`,
+                    ease: 'none'
+                },
+                0
+            );
+
+        });
+
+    }
+
+    function setupParallax(intensity) {
+
+        const distance = (baseDistance) =>
+            baseDistance * intensity;
+
+        const intro = document.querySelector('.intro-hero');
+
+        createParallaxTimeline(intro, [
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.intro-background')
+                ),
+                from: distance(22),
+                to: distance(-22)
+            },
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.intro-content h1')
+                ),
+                from: distance(-16),
+                to: distance(16)
+            },
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.intro-bottom')
+                ),
+                from: distance(12),
+                to: distance(-12)
+            }
+        ]);
+
+        const cinematic = document.querySelector('#watch-scene');
+
+        createParallaxTimeline(cinematic, [
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.video-overlay')
+                ),
+                from: distance(18),
+                to: distance(-18)
+            },
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.chapter-label')
+                ),
+                from: distance(-10),
+                to: distance(10)
+            },
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.video-caption')
+                ),
+                from: distance(8),
+                to: distance(-8)
+            },
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.scroll-indicator')
+                ),
+                from: distance(-8),
+                to: distance(8)
+            }
+        ]);
+
+        const story = document.querySelector('.story-section');
+
+        createParallaxTimeline(story, [
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.story-background')
+                ),
+                from: distance(24),
+                to: distance(-24)
+            },
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.story-heading')
+                ),
+                from: distance(-18),
+                to: distance(18)
+            },
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.story-details')
+                ),
+                from: distance(14),
+                to: distance(-14)
+            }
+        ]);
+
+        const characters = document.querySelector('.characters-section');
+        const characterLayers = [
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.characters-heading')
+                ),
+                from: distance(-14),
+                to: distance(14)
+            },
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.characters-intro')
+                ),
+                from: distance(10),
+                to: distance(-10)
+            },
+            {
+                element: wrapParallaxImage(
+                    document.querySelector(
+                        '.character-featured .character-image img'
+                    )
+                ),
+                from: distance(24),
+                to: distance(-24)
+            }
+        ];
+
+        document.querySelectorAll(
+            '.character-card:not(.character-featured) .character-image img'
+        ).forEach((image) => {
+
+            const wrapper = wrapParallaxImage(image);
+
+            if (!wrapper) return;
+
+            characterLayers.push({
+                element: wrapper,
+                from: distance(16),
+                to: distance(-16)
+            });
+
+        });
+
+        createParallaxTimeline(characters, characterLayers);
+
+        const world = document.querySelector('.world-section');
+        const worldLayers = [
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.world-heading')
+                ),
+                from: distance(-14),
+                to: distance(14)
+            },
+            {
+                element: wrapParallaxImage(
+                    document.querySelector('.world-featured .world-image img')
+                ),
+                from: distance(28),
+                to: distance(-28)
+            }
+        ];
+
+        document.querySelectorAll(
+            '.world-card-image img'
+        ).forEach((image, index) => {
+
+            const wrapper = wrapParallaxImage(image);
+
+            if (!wrapper) return;
+
+            worldLayers.push({
+                element: wrapper,
+                from: distance(index % 2 ? 18 : 14),
+                to: distance(index % 2 ? -18 : -14)
+            });
+
+        });
+
+        createParallaxTimeline(world, worldLayers);
+
+        const gang = document.querySelector('.gang-section');
+        const gangLayers = [
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.gang-header')
+                ),
+                from: distance(-12),
+                to: distance(12)
+            },
+            {
+                element: wrapParallaxImage(
+                    document.querySelector('.gang-feature-image img')
+                ),
+                from: distance(26),
+                to: distance(-26)
+            },
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.gang-feature-info')
+                ),
+                from: distance(10),
+                to: distance(-10)
+            }
+        ];
+
+        document.querySelectorAll(
+            '.gang-member img'
+        ).forEach((image, index) => {
+
+            const wrapper = wrapParallaxImage(image);
+
+            if (!wrapper) return;
+
+            gangLayers.push({
+                element: wrapper,
+                from: distance(index % 2 ? 16 : 12),
+                to: distance(index % 2 ? -16 : -12)
+            });
+
+        });
+
+        createParallaxTimeline(gang, gangLayers);
+
+        const gallery = document.querySelector('.gallery-section');
+        const galleryLayers = [
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.gallery-heading')
+                ),
+                from: distance(-12),
+                to: distance(12)
+            }
+        ];
+
+        document.querySelectorAll(
+            '.gallery-item img'
+        ).forEach((image, index) => {
+
+            const wrapper = wrapParallaxImage(image);
+
+            if (!wrapper) return;
+
+            const movement = 10 + (index % 4) * 4;
+
+            galleryLayers.push({
+                element: wrapper,
+                from: distance(movement),
+                to: distance(-movement)
+            });
+
+        });
+
+        createParallaxTimeline(gallery, galleryLayers);
+
+        const about = document.querySelector('.about-section');
+
+        createParallaxTimeline(about, [
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.about-background')
+                ),
+                from: distance(16),
+                to: distance(-16)
+            },
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.about-content')
+                ),
+                from: distance(-14),
+                to: distance(14)
+            },
+            {
+                element: markParallaxLayer(
+                    document.querySelector('.about-info')
+                ),
+                from: distance(10),
+                to: distance(-10)
+            }
+        ]);
+
+    }
+
+    const desktopIntensity = lowPowerDevice ? 0.55 : 1;
+
+    ScrollTrigger.matchMedia({
+
+        '(min-width: 769px)': () => {
+            setupParallax(desktopIntensity);
+        },
+
+        '(max-width: 768px)': () => {
+            setupParallax(0.35);
+        }
+
+    });
+
+}
+
+initCinematicParallax();
