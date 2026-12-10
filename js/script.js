@@ -25,6 +25,7 @@
 
     const canvas = document.querySelector('#watch-canvas');
     const scene = document.querySelector('#watch-scene');
+    const stage = canvas?.parentElement;
 
     const loading = document.querySelector('#loading');
 
@@ -45,6 +46,7 @@
     if (
         !canvas ||
         !scene ||
+        !stage ||
         !window.gsap ||
         !window.ScrollTrigger
     ) {
@@ -183,7 +185,7 @@
             CONFIG.maxPixelRatio
         );
 
-        const { width, height } = canvas.parentElement.getBoundingClientRect();
+        const { width, height } = stage.getBoundingClientRect();
         const stageSizeChanged =
             width !== lastCanvasWidth ||
             height !== lastCanvasHeight;
@@ -654,7 +656,7 @@
         : null;
 
     if (stageResizeObserver) {
-        stageResizeObserver.observe(canvas.parentElement);
+        stageResizeObserver.observe(stage);
     }
 
 
