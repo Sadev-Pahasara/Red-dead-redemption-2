@@ -70,7 +70,7 @@
 
     <main>
 
-        <section class="intro-hero" id="home">
+        <section class="intro-hero" id="home" data-aos="fade">
 
             <!-- Background -->
             <div class="intro-background"></div>
@@ -101,6 +101,76 @@
                 </a>
 
             </div>
+
+            <!-- SOUNDTRACK PLAYER -->
+            <aside class="soundtrack-player is-expanded" id="soundtrack-player" aria-label="Soundtrack player">
+
+                <div class="music-player__header">
+
+                    <div class="music-player__artwork">
+                        <img src="assets/logo.png" alt="">
+                        <span class="music-player__artwork-glow" aria-hidden="true"></span>
+                    </div>
+
+                    <div class="music-player__track">
+                        <span class="music-player__status" id="music-status" role="status" aria-live="polite">
+                            SOUNDTRACK READY
+                        </span>
+                        <h2 class="music-player__title" id="music-title">Dust and Starlight</h2>
+                    </div>
+
+                    <button class="music-player__button music-player__play" id="music-play" type="button" aria-label="Play soundtrack" title="Play soundtrack">
+                        <svg class="music-player__play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M8 5.5v13l10-6.5-10-6.5Z"></path>
+                        </svg>
+                        <svg class="music-player__pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 5h4v14H7zM15 5h4v14h-4z"></path>
+                        </svg>
+                    </button>
+
+                    <button class="music-player__button music-player__expand" id="music-expand" type="button" aria-label="Collapse music player" aria-expanded="true" aria-controls="music-player-extra" title="Collapse player">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"></path>
+                        </svg>
+                    </button>
+
+                </div>
+
+                <div class="music-player__progress">
+                    <span class="music-player__time" id="music-current-time">0:00</span>
+                    <input class="music-player__range" id="music-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek through soundtrack" disabled>
+                    <span class="music-player__time" id="music-duration">--:--</span>
+                </div>
+
+                <div class="music-player__extra" id="music-player-extra">
+
+                    <button class="music-player__button music-player__skip" id="music-previous" type="button" aria-label="Previous track" title="Previous track">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 5v14M19 6l-9 6 9 6V6Z"></path>
+                        </svg>
+                    </button>
+
+                    <button class="music-player__button music-player__skip" id="music-next" type="button" aria-label="Next track" title="Next track">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19 5v14M5 6l9 6-9 6V6Z"></path>
+                        </svg>
+                    </button>
+
+                    <div class="music-player__volume">
+                        <button class="music-player__button music-player__mute" id="music-mute" type="button" aria-label="Mute soundtrack" title="Mute soundtrack">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path class="music-player__speaker" d="M4 10v4h4l5 4V6l-5 4H4Z"></path>
+                                <path class="music-player__sound" d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"></path>
+                                <path class="music-player__muted-mark" d="m16 9 5 6m0-6-5 6"></path>
+                            </svg>
+                        </button>
+                        <input class="music-player__range music-player__volume-range" id="music-volume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Soundtrack volume">
+                        <span class="music-player__volume-value" id="music-volume-value">70%</span>
+                    </div>
+
+                </div>
+
+            </aside>
 
             <!-- Bottom Label -->
             <div class="intro-bottom">
@@ -213,79 +283,6 @@
                     </div>
 
                 </div>
-
-                <!-- SOUNDTRACK PLAYER -->
-                <aside class="soundtrack-player is-expanded" id="soundtrack-player" aria-label="Soundtrack player">
-
-                    <div class="music-player__header">
-
-                        <div class="music-player__artwork">
-                            <img src="assets/logo.png" alt="">
-                            <span class="music-player__artwork-glow" aria-hidden="true"></span>
-                        </div>
-
-                        <div class="music-player__track">
-                            <span class="music-player__status" id="music-status" role="status" aria-live="polite">
-                                SOUNDTRACK READY
-                            </span>
-                            <h2 class="music-player__title" id="music-title">Dust and Starlight</h2>
-                            <span class="music-player__artist" id="music-artist"></span>
-                        </div>
-
-                        <button class="music-player__button music-player__play" id="music-play" type="button" aria-label="Play soundtrack" title="Play soundtrack">
-                            <svg class="music-player__play-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M8 5.5v13l10-6.5-10-6.5Z"></path>
-                            </svg>
-                            <svg class="music-player__pause-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M7 5h4v14H7zM15 5h4v14h-4z"></path>
-                            </svg>
-                        </button>
-
-                        <button class="music-player__button music-player__expand" id="music-expand" type="button" aria-label="Collapse music player" aria-expanded="true" aria-controls="music-player-extra" title="Collapse player">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="m6 9 6 6 6-6"></path>
-                            </svg>
-                        </button>
-
-                    </div>
-
-                    <div class="music-player__progress">
-                        <span class="music-player__time" id="music-current-time">0:00</span>
-                        <input class="music-player__range" id="music-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek through soundtrack" disabled>
-                        <span class="music-player__time" id="music-duration">--:--</span>
-                    </div>
-
-                    <div class="music-player__extra" id="music-player-extra">
-
-                        <button class="music-player__button music-player__skip" id="music-previous" type="button" aria-label="Previous track" title="Previous track">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M5 5v14M19 6l-9 6 9 6V6Z"></path>
-                            </svg>
-                        </button>
-
-                        <button class="music-player__button music-player__skip" id="music-next" type="button" aria-label="Next track" title="Next track">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M19 5v14M5 6l9 6-9 6V6Z"></path>
-                            </svg>
-                        </button>
-
-                        <div class="music-player__volume">
-                            <button class="music-player__button music-player__mute" id="music-mute" type="button" aria-label="Mute soundtrack" title="Mute soundtrack">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path class="music-player__speaker" d="M4 10v4h4l5 4V6l-5 4H4Z"></path>
-                                    <path class="music-player__sound" d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"></path>
-                                    <path class="music-player__muted-mark" d="m16 9 5 6m0-6-5 6"></path>
-                                </svg>
-                            </button>
-                            <input class="music-player__range music-player__volume-range" id="music-volume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Soundtrack volume">
-                            <span class="music-player__volume-value" id="music-volume-value">70%</span>
-                        </div>
-
-                    </div>
-
-                </aside>
-
-
                 <!-- CHAPTER LABEL -->
                 <div class="chapter-label" data-aos="fade-left">
 

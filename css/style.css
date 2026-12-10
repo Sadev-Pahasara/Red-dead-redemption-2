@@ -2931,8 +2931,8 @@ html.preloader-active body {
 .soundtrack-player {
     position: absolute;
     right: clamp(16px, 3vw, 40px);
-    bottom: clamp(7rem, 12vh, 8.5rem);
-    bottom: clamp(7rem, 12svh, 8.5rem);
+    bottom: clamp(5rem, 9vh, 6rem);
+    bottom: clamp(5rem, 9svh, 6rem);
     z-index: 6;
     width: min(380px, calc(100% - 32px));
     padding: 13px;
@@ -3025,16 +3025,6 @@ html.preloader-active body {
     font-weight: 600;
     letter-spacing: .025em;
     line-height: 1.2;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.music-player__artist {
-    overflow: hidden;
-    margin-top: 2px;
-    color: rgba(244, 234, 215, .58);
-    font-size: .7rem;
-    letter-spacing: .08em;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -3271,7 +3261,7 @@ html.preloader-active body {
 @media (max-width: 768px) {
     .soundtrack-player {
         right: 16px;
-        bottom: 6rem;
+        bottom: 5rem;
         width: min(320px, calc(100% - 32px));
         padding: 7px 8px;
     }

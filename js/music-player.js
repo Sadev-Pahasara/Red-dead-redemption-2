@@ -2,7 +2,6 @@
     const player = document.getElementById('soundtrack-player');
     const status = document.getElementById('music-status');
     const title = document.getElementById('music-title');
-    const artist = document.getElementById('music-artist');
     const playButton = document.getElementById('music-play');
     const expandButton = document.getElementById('music-expand');
     const seek = document.getElementById('music-seek');
@@ -16,7 +15,7 @@
     const volumeValue = document.getElementById('music-volume-value');
 
     if (
-        !player || !status || !title || !artist || !playButton || !expandButton ||
+        !player || !status || !title || !playButton || !expandButton ||
         !seek || !currentTime || !duration || !extraControls || !previousButton ||
         !nextButton || !muteButton || !volume || !volumeValue
     ) {
@@ -27,7 +26,6 @@
     const playlist = [
         {
             title: 'Dust and Starlight',
-            artist: 'sadevpahasara49',
             source: 'assets/music/Dust and Starlight.mp3'
         }
     ];
@@ -99,7 +97,6 @@
     function updateTrackInfo() {
         const track = playlist[activeTrack];
         title.textContent = track.title;
-        artist.textContent = track.artist;
     }
 
     async function startPlayback() {
