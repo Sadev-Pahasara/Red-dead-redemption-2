@@ -971,7 +971,101 @@
 
             });
 
+            window.requestAnimationFrame(() => {
+
+                if (window.ScrollTrigger) {
+                    window.ScrollTrigger.refresh();
+                }
+
+            });
+
         });
+
+    });
+
+})();
+
+
+/* =====================================
+   GALLERY LIGHTBOX
+===================================== */
+
+(() => {
+
+    const dialog = document.querySelector('.gallery-lightbox');
+    const dialogImage = dialog?.querySelector('img');
+    const dialogCaption = dialog?.querySelector(
+        '.gallery-lightbox__caption'
+    );
+    const closeButton = dialog?.querySelector(
+        '.gallery-lightbox__close'
+    );
+    const items = document.querySelectorAll('.gallery-item');
+
+    if (!dialog || !dialogImage || !items.length) return;
+
+    function openLightbox(item) {
+
+        const image = item.querySelector('img');
+        const title = item.querySelector(
+            '.gallery-overlay h3'
+        );
+
+        if (!image) return;
+
+        dialogImage.src = image.currentSrc || image.src;
+        dialogImage.alt = image.alt;
+        dialogCaption.textContent = title?.textContent || image.alt;
+
+        if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+        } else {
+            dialog.setAttribute('open', '');
+        }
+
+    }
+
+    function closeLightbox() {
+
+        if (typeof dialog.close === 'function') {
+            dialog.close();
+        } else {
+            dialog.removeAttribute('open');
+        }
+
+    }
+
+    items.forEach((item) => {
+
+        item.setAttribute('role', 'button');
+        item.setAttribute('tabindex', '0');
+        item.setAttribute(
+            'aria-label',
+            `Expand ${item.querySelector('img')?.alt || 'gallery image'}`
+        );
+
+        item.addEventListener('click', () => {
+            openLightbox(item);
+        });
+
+        item.addEventListener('keydown', (event) => {
+
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+
+            event.preventDefault();
+            openLightbox(item);
+
+        });
+
+    });
+
+    closeButton?.addEventListener('click', closeLightbox);
+
+    dialog.addEventListener('click', (event) => {
+
+        if (event.target === dialog) {
+            closeLightbox();
+        }
 
     });
 
@@ -1192,87 +1286,6 @@ function initCinematicParallax() {
             }
         ]);
 
-        const characters = document.querySelector('.characters-section');
-        const characterLayers = [
-            {
-                element: markParallaxLayer(
-                    document.querySelector('.characters-heading')
-                ),
-                from: distance(-14),
-                to: distance(14)
-            },
-            {
-                element: markParallaxLayer(
-                    document.querySelector('.characters-intro')
-                ),
-                from: distance(10),
-                to: distance(-10)
-            },
-            {
-                element: wrapParallaxImage(
-                    document.querySelector(
-                        '.character-featured .character-image img'
-                    )
-                ),
-                from: distance(24),
-                to: distance(-24)
-            }
-        ];
-
-        document.querySelectorAll(
-            '.character-card:not(.character-featured) .character-image img'
-        ).forEach((image) => {
-
-            const wrapper = wrapParallaxImage(image);
-
-            if (!wrapper) return;
-
-            characterLayers.push({
-                element: wrapper,
-                from: distance(16),
-                to: distance(-16)
-            });
-
-        });
-
-        createParallaxTimeline(characters, characterLayers);
-
-        const world = document.querySelector('.world-section');
-        const worldLayers = [
-            {
-                element: markParallaxLayer(
-                    document.querySelector('.world-heading')
-                ),
-                from: distance(-14),
-                to: distance(14)
-            },
-            {
-                element: wrapParallaxImage(
-                    document.querySelector('.world-featured .world-image img')
-                ),
-                from: distance(28),
-                to: distance(-28)
-            }
-        ];
-
-        document.querySelectorAll(
-            '.world-card-image img'
-        ).forEach((image, index) => {
-
-            const wrapper = wrapParallaxImage(image);
-
-            if (!wrapper) return;
-
-            worldLayers.push({
-                element: wrapper,
-                from: distance(index % 2 ? 18 : 14),
-                to: distance(index % 2 ? -18 : -14)
-            });
-
-        });
-
-        createParallaxTimeline(world, worldLayers);
-
         const gang = document.querySelector('.gang-section');
         const gangLayers = [
             {
@@ -1315,37 +1328,6 @@ function initCinematicParallax() {
         });
 
         createParallaxTimeline(gang, gangLayers);
-
-        const gallery = document.querySelector('.gallery-section');
-        const galleryLayers = [
-            {
-                element: markParallaxLayer(
-                    document.querySelector('.gallery-heading')
-                ),
-                from: distance(-12),
-                to: distance(12)
-            }
-        ];
-
-        document.querySelectorAll(
-            '.gallery-item img'
-        ).forEach((image, index) => {
-
-            const wrapper = wrapParallaxImage(image);
-
-            if (!wrapper) return;
-
-            const movement = 10 + (index % 4) * 4;
-
-            galleryLayers.push({
-                element: wrapper,
-                from: distance(movement),
-                to: distance(-movement)
-            });
-
-        });
-
-        createParallaxTimeline(gallery, galleryLayers);
 
         const about = document.querySelector('.about-section');
 
@@ -1392,3 +1374,252 @@ function initCinematicParallax() {
 }
 
 initCinematicParallax();
+
+
+/* =====================================
+   CINEMATIC HORIZONTAL SECTIONS
+===================================== */
+
+function initCinematicHorizontalScroll() {
+
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+
+    if (
+        !gsap ||
+        !ScrollTrigger ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+        return;
+    }
+
+    function wrapParallaxImage(image) {
+
+        if (!image) return null;
+
+        if (
+            image.parentElement?.classList.contains(
+                'parallax-image-wrap'
+            )
+        ) {
+            return image.parentElement;
+        }
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'parallax-image-wrap';
+        image.parentNode.insertBefore(wrapper, image);
+        wrapper.appendChild(image);
+
+        return wrapper;
+
+    }
+
+    function getHorizontalDistance(section, track) {
+
+        const container = track.parentElement;
+        const padding = container
+            ? parseFloat(
+                window.getComputedStyle(container).paddingLeft
+            ) || 0
+            : 0;
+
+        return Math.max(
+            0,
+            track.scrollWidth -
+            section.clientWidth +
+            padding * 2
+        );
+
+    }
+
+    function setupHorizontalSection(config) {
+
+        const {
+            section,
+            track,
+            panels,
+            revealSelectors,
+            progress
+        } = config;
+
+        if (!section || !track) return null;
+
+        const wrappers = Array.from(
+            track.querySelectorAll('img')
+        ).map(wrapParallaxImage).filter(Boolean);
+
+        const distance = () =>
+            getHorizontalDistance(section, track);
+
+        const timeline = gsap.timeline({
+            scrollTrigger: {
+                trigger: section,
+                start: 'top top',
+                end: () => `+=${distance()}`,
+                pin: true,
+                scrub: 1,
+                invalidateOnRefresh: true,
+                anticipatePin: 1,
+                onUpdate: (self) => {
+
+                    if (!progress) return;
+
+                    progress.style.transform =
+                        `scaleX(${self.progress})`;
+
+                    progress.parentElement?.setAttribute(
+                        'aria-valuenow',
+                        String(Math.round(self.progress * 100))
+                    );
+
+                }
+            }
+        });
+
+        timeline.to(track, {
+            x: () => -distance(),
+            duration: 1,
+            ease: 'none'
+        }, 0);
+
+        wrappers.forEach((wrapper) => {
+
+            timeline.fromTo(wrapper, {
+                xPercent: -4
+            }, {
+                xPercent: 4,
+                duration: 1,
+                ease: 'none'
+            }, 0);
+
+        });
+
+        panels.forEach((panel, index) => {
+
+            const position =
+                panels.length > 1
+                    ? index / (panels.length - 1) * .9
+                    : 0;
+
+            timeline.fromTo(panel, {
+                opacity: .72
+            }, {
+                opacity: 1,
+                duration: .16,
+                ease: 'power2.out'
+            }, position);
+
+            const revealElements = revealSelectors
+                ? panel.querySelectorAll(revealSelectors)
+                : [];
+
+            if (revealElements.length) {
+
+                timeline.fromTo(revealElements, {
+                    opacity: 0,
+                    y: 24
+                }, {
+                    opacity: 1,
+                    y: 0,
+                    duration: .12,
+                    stagger: .025,
+                    ease: 'power2.out'
+                }, position);
+
+            }
+
+        });
+
+        gsap.set(track, {
+            willChange: 'transform'
+        });
+
+        wrappers.forEach((wrapper) => {
+            gsap.set(wrapper, {
+                willChange: 'transform'
+            });
+        });
+
+        return () => {
+
+            timeline.scrollTrigger?.kill();
+            timeline.kill();
+
+            gsap.set(track, {
+                clearProps: 'transform,willChange'
+            });
+
+            wrappers.forEach((wrapper) => {
+                gsap.set(wrapper, {
+                    clearProps:
+                        'transform,opacity,willChange'
+                });
+            });
+
+        };
+
+    }
+
+    const configurations = [
+        {
+            section: document.querySelector('.characters-section'),
+            track: document.querySelector('.characters-grid'),
+            panels: Array.from(
+                document.querySelectorAll('.character-card')
+            ),
+            revealSelectors: '.character-role, h3, p',
+            progress: document.querySelector(
+                '.cinematic-progress__bar'
+            )
+        },
+        {
+            section: document.querySelector('.world-section'),
+            track: document.querySelector('.world-track'),
+            panels: [
+                document.querySelector('.world-featured'),
+                ...document.querySelectorAll('.world-card')
+            ],
+            revealSelectors: '.location-region, h3, p'
+        },
+        {
+            section: document.querySelector('.gallery-section'),
+            track: document.querySelector('.gallery-grid'),
+            panels: Array.from(
+                document.querySelectorAll('.gallery-item')
+            ),
+            revealSelectors: '.gallery-overlay span, h3'
+        }
+    ];
+
+    ScrollTrigger.matchMedia({
+
+        '(min-width: 901px)': () => {
+
+            const cleanups = configurations
+                .map(setupHorizontalSection)
+                .filter(Boolean);
+
+            return () => {
+                cleanups.forEach((cleanup) => cleanup());
+            };
+
+        }
+
+    });
+
+    let resizeFrame = null;
+
+    window.addEventListener('resize', () => {
+
+        if (resizeFrame !== null) return;
+
+        resizeFrame = window.requestAnimationFrame(() => {
+            resizeFrame = null;
+            ScrollTrigger.refresh();
+        });
+
+    });
+
+}
+
+initCinematicHorizontalScroll();
