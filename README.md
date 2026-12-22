@@ -1,10 +1,11 @@
+
 # 🤠 Red Dead Redemption 2 — Interactive Storytelling Experience
 
 <div align="center">
 
-![Red Dead Redemption 2](assets/images/hero-preview.png)
+![Red Dead Redemption 2 Website Preview](assets/images/hero-preview.png)
 
-### THE WEST WAS NEVER THIS WILD.
+# THE WEST WAS NEVER THIS WILD.
 
 *An immersive cinematic web experience inspired by Rockstar Games' masterpiece — Red Dead Redemption 2.*
 
@@ -27,15 +28,15 @@ The website explores the world of Arthur Morgan and the Van der Linde gang throu
 
 ## ✨ Key Features
 
-- **Cinematic Hero Section** — An immersive introduction inspired by the visual identity of Red Dead Redemption 2.
-- **Interactive Storytelling** — A narrative-driven experience that takes visitors through the world of the game.
-- **Character Showcase** — Explore iconic characters, including Arthur Morgan, John Marston, Dutch van der Linde, and other members of the gang.
-- **Scroll-Driven Animations** — Engaging animations triggered by scrolling.
-- **Horizontal Scrolling Sections** — Unique content navigation that creates a cinematic storytelling flow.
-- **Parallax Effects** — Layered visual movements that add depth to the experience.
-- **Smooth Scrolling** — Fluid navigation between website sections.
-- **Responsive Design** — Adapted layouts for desktop, tablet, and mobile devices.
-- **Immersive Visual Design** — Western-inspired typography, imagery, colors, and layouts.
+- 🎬 **Cinematic Hero Section** — An immersive introduction inspired by the visual identity of Red Dead Redemption 2.
+- 📖 **Interactive Storytelling** — A narrative-driven experience that takes visitors through the world of the game.
+- 🤠 **Character Showcase** — Explore iconic characters, including Arthur Morgan, John Marston, Dutch van der Linde, and other members of the gang.
+- 🎞️ **Scroll-Driven Animations** — Engaging animations triggered by scrolling.
+- ↔️ **Horizontal Scrolling Sections** — Unique content navigation that creates a cinematic storytelling flow.
+- 🌄 **Parallax Effects** — Layered visual movements that add depth to the experience.
+- 🌀 **Smooth Scrolling** — Fluid navigation between website sections.
+- 📱 **Responsive Design** — Adapted layouts for desktop, tablet, and mobile devices.
+- 🎨 **Immersive Visual Design** — Western-inspired typography, imagery, colors, and layouts.
 
 ## 🎬 Animation & Interaction
 
@@ -52,13 +53,22 @@ Special attention was given to creating an immersive experience through modern w
 
 ## 🛠️ Technologies Used
 
+### Frontend Development
 - HTML5
 - CSS3
 - JavaScript
+
+### Animation Libraries
 - GSAP
 - GSAP ScrollTrigger
 - Lenis
 - AOS (Animate On Scroll)
+
+### Development Tools
+- Visual Studio Code
+- Git
+- GitHub
+- FFmpeg
 
 ## 📂 Project Structure
 
@@ -83,39 +93,45 @@ Red-Dead-Redemption-2/
 └── README.md
 ```
 
-*Note: The structure above is a representative overview. Adjust it to match your actual project folders.*
+*Note: This is an illustrative project structure. Actual folders and filenames may differ.*
 
 ## 🚀 Getting Started
 
 Follow these steps to run the project locally.
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone YOUR_REPOSITORY_URL
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to the Project Directory
 
 ```bash
 cd Red-Dead-Redemption-2
 ```
 
-### 3. Run the project
+### 3. Open the Project
 
-Open `index.html` in your browser or use the Live Server extension in Visual Studio Code.
+Open the project folder in Visual Studio Code.
+
+### 4. Run the Website
+
+Use the **Live Server** extension in Visual Studio Code to launch `index.html` in your browser.
 
 ## 🎯 Project Objectives
 
-- Explore creative possibilities in modern front-end development.
+- Explore creative possibilities in modern frontend development.
 - Develop advanced scroll-driven animations and interactions.
 - Improve skills in cinematic web design and digital storytelling.
 - Experiment with animation libraries and interactive layouts.
-- Create an engaging experience beyond conventional website design.
+- Create an engaging digital experience beyond conventional website design.
 
 ## 📸 Website Preview
 
 <div align="center">
+
+![Website Preview](assets/images/hero-preview.png)
 
 *Experience the Wild West through an interactive digital journey.*
 
@@ -142,8 +158,8 @@ Software Engineering Student | Full-Stack Developer
 
 <div align="center">
 
-### THE WEST WAS NEVER THIS WILD.
+# THE WEST WAS NEVER THIS WILD.
 
-*Made with passion, creativity, and code. 🤠*
+**Made with passion, creativity, and code. 🤠**
 
 </div>
