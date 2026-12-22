@@ -1,21 +1,19 @@
 # 🤠 Red Dead Redemption 2 — Interactive Storytelling Experience
 
-\<p align="center">
-&#x20; \<img src="assets/images/hero-preview\.png" alt="Red Dead Redemption 2 Website Preview" width="100%">
-\</p>
+<div align="center">
 
-\<h3 align="center">THE WEST WAS NEVER THIS WILD.\</h3>
+![Red Dead Redemption 2](assets/images/hero-preview.png)
 
-\<p align="center">
-&#x20; An immersive, cinematic web experience inspired by Rockstar Games' masterpiece — Red Dead Redemption 2.
-\</p>
+### THE WEST WAS NEVER THIS WILD.
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Status-Completed-success?style=for-the-badge](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)" alt="Status">
-&#x20; \<img src="[https://img.shields.io/badge/HTML5-Development-orange?style=for-the-badge&logo=html5](https://img.shields.io/badge/HTML5-Development-orange?style=for-the-badge\&logo=html5)" alt="HTML5">
-&#x20; \<img src="[https://img.shields.io/badge/CSS3-Styling-blue?style=for-the-badge&logo=css3](https://img.shields.io/badge/CSS3-Styling-blue?style=for-the-badge\&logo=css3)" alt="CSS3">
-&#x20; \<img src="[https://img.shields.io/badge/JavaScript-Interactive-yellow?style=for-the-badge&logo=javascript](https://img.shields.io/badge/JavaScript-Interactive-yellow?style=for-the-badge\&logo=javascript)" alt="JavaScript">
-\</p>
+*An immersive cinematic web experience inspired by Rockstar Games' masterpiece — Red Dead Redemption 2.*
+
+![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)
+![HTML5](https://img.shields.io/badge/HTML5-orange?style=for-the-badge&logo=html5)
+![CSS3](https://img.shields.io/badge/CSS3-blue?style=for-the-badge&logo=css3)
+![JavaScript](https://img.shields.io/badge/JavaScript-yellow?style=for-the-badge&logo=javascript)
+
+</div>
 
 ---
 
@@ -43,14 +41,14 @@ The website explores the world of Arthur Morgan and the Van der Linde gang throu
 
 Special attention was given to creating an immersive experience through modern web animation techniques.
 
-| Technology     | Purpose                             |
-| -------------- | ----------------------------------- |
-| GSAP           | Advanced animations and transitions |
-| ScrollTrigger  | Scroll-based animation control      |
-| Lenis          | Smooth scrolling experience         |
-| CSS Animations | Visual effects and transitions      |
-| JavaScript     | Interactive functionality           |
-| AOS            | Scroll-triggered reveal animations  |
+| Technology | Purpose |
+|---|---|
+| GSAP | Advanced animations and transitions |
+| ScrollTrigger | Scroll-based animation control |
+| Lenis | Smooth scrolling experience |
+| CSS Animations | Visual effects and transitions |
+| JavaScript | Interactive functionality |
+| AOS | Scroll-triggered reveal animations |
 
 ## 🛠️ Technologies Used
 
@@ -85,25 +83,25 @@ Red-Dead-Redemption-2/
 └── README.md
 ```
 
-*Note: The structure above is a representative overview. Your actual folders and filenames may differ.*
+*Note: The structure above is a representative overview. Adjust it to match your actual project folders.*
 
 ## 🚀 Getting Started
 
 Follow these steps to run the project locally.
 
-**1. Clone the repository**
+### 1. Clone the repository
 
 ```bash
 git clone YOUR_REPOSITORY_URL
 ```
 
-**2. Navigate to the project directory**
+### 2. Navigate to the project directory
 
 ```bash
 cd Red-Dead-Redemption-2
 ```
 
-**3. Open the project**
+### 3. Run the project
 
 Open `index.html` in your browser or use the Live Server extension in Visual Studio Code.
 
@@ -115,11 +113,13 @@ Open `index.html` in your browser or use the Live Server extension in Visual Stu
 - Experiment with animation libraries and interactive layouts.
 - Create an engaging experience beyond conventional website design.
 
-## 📸 Preview
+## 📸 Website Preview
 
-Add screenshots or a video demonstration of the website here.
+<div align="center">
 
-\<p align="center">   \<i>Experience the Wild West through an interactive digital journey.\</i> \</p>
+*Experience the Wild West through an interactive digital journey.*
+
+</div>
 
 ## ⚠️ Disclaimer
 
@@ -140,8 +140,10 @@ Software Engineering Student | Full-Stack Developer
 
 ---
 
-\<p align="center">
-&#x20; \<b>THE WEST WAS NEVER THIS WILD.\</b>
-&#x20; \<br>\<br>
-&#x20; Made with passion, creativity, and code. 🤠
-\</p>
+<div align="center">
+
+### THE WEST WAS NEVER THIS WILD.
+
+*Made with passion, creativity, and code. 🤠*
+
+</div>
