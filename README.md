@@ -3,7 +3,7 @@
 
 <div align="center">
 
-![Red Dead Redemption 2 Website Preview](assets/images/hero-preview.png)
+![Red Dead Redemption 2 Website Preview](assets/images/hero-preview.jpg)
 
 # THE WEST WAS NEVER THIS WILD.
 
