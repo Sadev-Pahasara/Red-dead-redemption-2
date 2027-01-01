@@ -1,6 +1,22 @@
 
 (() => {
 
+    const introHero = document.querySelector('.intro-hero');
+    const introOverlay = document.querySelector('.intro-overlay');
+
+    if (introHero && introOverlay && 'IntersectionObserver' in window) {
+        introOverlay.classList.add('is-fixed');
+
+        const introObserver = new IntersectionObserver((entries) => {
+            introOverlay.classList.toggle(
+                'is-outside',
+                !entries[0].isIntersecting
+            );
+        });
+
+        introObserver.observe(introHero);
+    }
+
     /* ========================================
        CONFIGURATION
     ======================================== */

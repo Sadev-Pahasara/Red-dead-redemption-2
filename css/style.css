@@ -153,6 +153,17 @@ body::-webkit-scrollbar {
     background: rgba(0, 0, 0, 0.5);
 }
 
+.intro-overlay.is-fixed {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity .15s linear;
+}
+
+.intro-overlay.is-outside {
+    opacity: 0;
+}
+
 /* CONTENT */
 
 .intro-content {
